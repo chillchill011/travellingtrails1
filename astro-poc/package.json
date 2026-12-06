@@ -11,6 +11,8 @@
     "astro": "^5.0.0",
     "gray-matter": "^4.0.3",
     "markdown-it": "^14.1.0",
-    "@sindresorhus/slugify": "^2.2.1"
+    "@sindresorhus/slugify": "^2.2.1",
+    "@fontsource/lato": "^5.1.0",
+    "@fontsource-variable/open-sans": "^5.1.0"
   }
 }
