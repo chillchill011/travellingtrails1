@@ -1,0 +1,10 @@
+---
+import {ClientRouter} from 'astro:transitions';
+import {posts,url} from '../lib/posts.js';
+import '../styles/site.css';
+const {title='Travelling Trails'}=Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title}</title><ClientRouter/></head><body><header><a class="brand" href="/">travelling<span>trails.</span></a><nav aria-label="Main"><a href="/journal/">Journal</a><button id="search-open" aria-label="Search stories">Search <span aria-hidden="true">⌕</span></button></nav></header><main><slot/></main><footer><a class="brand" href="/">travelling<span>trails.</span></a><p>Personal journeys. Real experiences.</p><small>Astro design experiment · not the production website</small></footer><dialog id="search-dialog"><form method="dialog"><button aria-label="Close search">Close ×</button></form><label for="query">Find a story</label><input id="query" type="search" placeholder="Destination, activity, story…" autocomplete="off"/><div class="results">{posts.map(p=><a data-search={(p.title+' '+p.destination+' '+p.categories+' '+(p.activities||[]).join(' ')).toLowerCase()} href={url(p)}>{p.title}</a>)}</div><p id="empty" hidden>No matching stories.</p></dialog><script>
+function setup(){const d=document.querySelector('#search-dialog') as HTMLDialogElement;const q=document.querySelector('#query') as HTMLInputElement;const open=document.querySelector('#search-open');open?.addEventListener('click',()=>{d.showModal();q.focus()});q?.addEventListener('input',()=>{let count=0;d.querySelectorAll<HTMLElement>('[data-search]').forEach(a=>{a.hidden=!a.dataset.search?.includes(q.value.toLowerCase().trim());if(!a.hidden)count++});(document.querySelector('#empty') as HTMLElement).hidden=count>0});d?.addEventListener('click',e=>{if(e.target===d)d.close()});}
+document.addEventListener('astro:page-load',setup);
+</script></body></html>

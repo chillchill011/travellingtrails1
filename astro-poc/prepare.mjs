@@ -1,0 +1,1 @@
+import {mkdir,cp} from 'node:fs/promises'; await mkdir('public/assets',{recursive:true}); await cp('../src/assets/images','public/assets/images',{recursive:true});

@@ -1,0 +1,4 @@
+---
+import {url} from '../lib/posts.js'; const {post:p}=Astro.props;
+---
+<a class="story-card" href={url(p)}><div class="photo"><img src={p.featuredImage} alt={p.imageAlt||p.destination} loading="lazy" decoding="async"/></div><div class="eyebrow">{p.categories} · {p.minutes} min read</div><h3>{p.title}</h3><p>{p.description}</p><span class="read">Read story ↗</span></a>

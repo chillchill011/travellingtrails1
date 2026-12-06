@@ -1,0 +1,16 @@
+{
+  "name": "travelling-trails-astro-poc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node prepare.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.1.0",
+    "@sindresorhus/slugify": "^2.2.1"
+  }
+}
