@@ -57,18 +57,18 @@
   document.addEventListener('click', function (event) {
     const target = event.target.closest('a, button');
     if (!target) return;
-    if (target.matches('[data-hero-feature]')) {
+    if (target.matches('[data-hero-feature], .feat a')) {
       track('select_content', {content_type: 'featured_story', item_id: target.pathname || '/'});
-    } else if (target.matches('.tt-search-card h3 a, .tt-search-read')) {
+    } else if (target.matches('.tt-search-card h3 a, .tt-search-read, .hits a, .page [data-filter] ~ [data-results] .card__title a')) {
       track('select_content', {content_type: 'search_result', item_id: target.pathname || '/'});
-    } else if (target.matches('.tt-related-card h3 a')) {
+    } else if (target.matches('.tt-related-card h3 a, .related .card__title a')) {
       track('select_content', {content_type: 'related_story', item_id: target.pathname || '/'});
     } else if (target.matches('.tt-home .tt-hero-inner .tt-pill')) {
       track('select_content', {content_type: 'homepage_cta', item_id: target.pathname || '/'});
     }
 
-    if (target.matches('.share-button, .copy-link-button')) {
-      const label = (target.getAttribute('aria-label') || '').toLowerCase();
+    if (target.matches('.share-button, .copy-link-button, .share a, [data-copy]')) {
+      const label = (target.getAttribute('aria-label') || target.textContent || '').toLowerCase();
       let method = 'other';
       if (label.includes('facebook')) method = 'facebook';
       else if (label.includes('twitter') || label.includes(' x')) method = 'x';
@@ -84,10 +84,10 @@
     if (target.matches('a[href^="mailto:"]') && !target.matches('.share-button')) {
       track('contact_email_click', {channel: 'email', location: window.location.pathname});
     }
-    if (target.matches('[data-hero-next], [data-hero-previous]')) {
-      track('hero_navigation', {direction: target.matches('[data-hero-next]') ? 'next' : 'previous'});
+    if (target.matches('[data-hero-next], [data-hero-previous], [data-step]')) {
+      track('hero_navigation', {direction: target.matches('[data-hero-next], [data-step="1"]') ? 'next' : 'previous'});
     }
-    if (target.matches('.trip-details-toggle')) {
+    if (target.closest('.plan summary') || target.matches('.trip-details-toggle')) {
       track('trip_details_interaction', {page_path: window.location.pathname});
     }
   });

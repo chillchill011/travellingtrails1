@@ -1,0 +1,9 @@
+---
+title: Page Not Found | Travelling Trails
+permalink: /404.html
+pageClass: lost
+hideNewsletter: true
+eleventyExcludeFromCollections: true
+---
+{% from "components/icons.njk" import icon %}{% set img = "/assets/images/night-lights-from-savlya-ghat.jpg" %}
+<section class="cover cover--lost" data-cover><div class="pin"><div class="scene"><img src="{{ img | url }}" alt=""><canvas aria-hidden="true"></canvas></div><div class="veil"></div><div class="wrap cover__in"><p class="eye">Error 404</p><h1 data-words>This road ends here.</h1><p class="cover__lead">The page has moved, or it was never on the map.</p><p class="acts"><a class="btn btn--light" href="{{ '/' | url }}">Back to the start {{ icon("arrow") }}</a><a class="btn btn--glass" href="{{ '/search/' | url }}" data-search>Search the stories {{ icon("arrow") }}</a></p></div></div></section>

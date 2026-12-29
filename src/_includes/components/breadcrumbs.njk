@@ -1,0 +1,2 @@
+{# breadcrumbs([{ label, url }, …]): the last item is the current page and needs no url #}
+{% macro breadcrumbs(items) %}<nav class="crumbs" aria-label="Breadcrumb"><ol>{% for c in items %}<li>{% if c.url and not loop.last %}<a href="{{ c.url | url }}">{{ c.label }}</a>{% else %}<span aria-current="page">{{ c.label }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endmacro %}

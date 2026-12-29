@@ -1,0 +1,8 @@
+---
+title: Travel types
+description: Solo, in a group, for the food or for the forts.
+permalink: /travel-types/index.html
+section: /categories/
+---
+{% from "partials/page-head.njk" import pageHead %}{{ pageHead([{ label: "Home", url: "/" }, { label: "Travel types" }], "How you like to travel", "Choose your company.", description) }}
+{% set groups = collections.travelTypeList %}{% set here = "/travel-types/" %}{% include "partials/kinds.njk" %}

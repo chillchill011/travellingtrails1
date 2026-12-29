@@ -1,0 +1,9 @@
+{% from "components/icons.njk" import icon, mark %}
+<header class="bar" data-bar>
+<a class="logo" href="{{ '/' | url }}"><img class="tt-brand tt-brand--light" src="/assets/images/logo.svg" alt=""><img class="tt-brand tt-brand--dark" src="/assets/images/logo-white.svg" alt="">{{ site.title }}</a>
+<nav aria-label="Main" id="menu">{% for l in [["/blog/", "Journal"], ["/explore/", "Destinations"], ["/categories/", "Experiences"], ["/about/", "Our Story"], ["/contact/", "Contact"]] %}<a href="{{ l[0] | url }}"{% if section == l[0] %} aria-current="{{ 'page' if page.url == l[0] else 'true' }}"{% endif %}>{{ l[1] }}</a>{% endfor %}</nav>
+<a class="bar__icon" href="{{ '/search/' | url }}" data-search aria-label="Search stories">{{ icon("search") }}</a>
+<button type="button" class="bar__icon needs-js" data-theme-toggle aria-label="Switch between light and dark">{{ icon("sun") }}{{ icon("moon") }}</button>
+<button type="button" class="bar__icon burger needs-js" aria-expanded="false" aria-controls="menu" aria-label="Menu">{{ icon("menu") }}</button>
+<i class="read" aria-hidden="true"></i>
+</header>

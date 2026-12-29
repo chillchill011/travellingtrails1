@@ -1,0 +1,23 @@
+  {# GA4 custom events are distinct from automatic page views, scrolls and form submits. #}
+  {% if site.analyticsId and not site.isPreview and site.url == "https://travellingtrails.in" %}
+  <script defer src="{{ '/assets/js/analytics-events.js' | url }}?v=1"></script>
+  {% endif %}
+
+  {# Original brand images switch via CSS with the scroll-responsive header #}
+
+
+    {# Keep Netlify Identity callback handling without downloading the widget for ordinary readers. #}
+    {% if page.url != "/admin/" and site.url == "https://travellingtrails.in" and not site.isPreview %}
+    <script>
+      if (/(?:^|[#&])(?:invite_token|confirmation_token|recovery_token|access_token|email_change_token)=/.test(window.location.hash)) {
+        var identityScript = document.createElement('script');
+        identityScript.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+        identityScript.onload = function () {
+          if (window.netlifyIdentity) {
+            window.netlifyIdentity.on('login', function () { window.location.href = '/admin/'; });
+          }
+        };
+        document.head.appendChild(identityScript);
+      }
+    </script>
+    {% endif %}

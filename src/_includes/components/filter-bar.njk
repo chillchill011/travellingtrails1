@@ -1,0 +1,10 @@
+{% from "components/icons.njk" import icon %}
+{# filterBar({label, placeholder, noun, selects:[{name, label, all, options:[{value, label}]}], dates}): filters every [data-item] in the page's [data-results] #}
+{% macro filterBar(o) %}
+<form class="filters" action="{{ o.action or '' }}" method="get" role="search" data-filter data-one="{{ o.noun[0] }}" data-many="{{ o.noun[1] }}">
+<label class="filters__q"><span>{{ o.label }}</span><span class="field">{{ icon("search") }}<input type="search" name="q" placeholder="{{ o.placeholder }}" autocomplete="off"></span></label>
+{% for s in o.selects %}<label><span>{{ s.label }}</span><select name="{{ s.name }}"><option value="">{{ s.all }}</option>{% for v in s.options %}<option value="{{ v.value }}">{{ v.label }}</option>{% endfor %}</select></label>{% endfor %}
+{% if o.dates %}<label><span>Published</span><select name="date"><option value="">Any date</option><option value="30">Past month</option><option value="180">Past 6 months</option><option value="365">Past year</option><option value="730">Past 2 years</option></select></label>{% endif %}
+<p class="filters__end"><output aria-live="polite">{{ o.count }} {{ o.noun[1] }}</output><button type="reset" class="pill">Clear filters</button></p>
+</form>
+{% endmacro %}

@@ -5,6 +5,7 @@ const cheerio = require('cheerio');
 const fs = require('fs');
 const path = require('path');
 
+const { hideDrafts } = require("./lib/frontend/environment");
 module.exports = function(eleventyConfig) {
   
     // Passthrough copies
@@ -533,7 +534,7 @@ eleventyConfig.addFilter("title", function(str) {
     eleventyConfig.addCollection("searchData", function(collection) {
         let posts = collection.getFilteredByGlob("src/blog/**/*.md")
             // Filter out draft posts in production
-            .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft);
+            .filter(post => !hideDrafts || !post.data.draft);
             
         return posts.map(post => ({
             title: post.data.title || "",
@@ -549,7 +550,7 @@ eleventyConfig.addFilter("title", function(str) {
     eleventyConfig.addCollection("post", function(collection) {
         const posts = collection.getFilteredByGlob("src/blog/**/*.md")
             // Filter out draft posts in production
-            .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft);
+            .filter(post => !hideDrafts || !post.data.draft);
         
         console.log("Found posts:", posts.length);
         return posts;
@@ -559,7 +560,7 @@ eleventyConfig.addFilter("title", function(str) {
         return collection.getFilteredByGlob("src/blog/**/*.md")
             .filter(post => post.data.featured)
             // Filter out draft posts in production
-            .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft)
+            .filter(post => !hideDrafts || !post.data.draft)
             .sort((a, b) => b.date - a.date)
             .slice(0, 6);
     });
@@ -568,7 +569,7 @@ eleventyConfig.addFilter("title", function(str) {
         return collection.getFilteredByGlob("src/blog/**/*.md")
             .filter(post => post.data.featured)
             // Filter out draft posts in production
-            .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft)
+            .filter(post => !hideDrafts || !post.data.draft)
             .sort((a, b) => b.date - a.date)
             .slice(0, 3);
     });
@@ -577,7 +578,7 @@ eleventyConfig.addFilter("title", function(str) {
         return collection.getFilteredByGlob("src/blog/**/*.md")
             .filter(post => !post.data.featured)
             // Filter out draft posts in production
-            .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft)
+            .filter(post => !hideDrafts || !post.data.draft)
             .sort((a, b) => b.date - a.date)
             .slice(0, 9);
     });
@@ -586,7 +587,7 @@ eleventyConfig.addFilter("title", function(str) {
         return collection.getFilteredByGlob("src/blog/**/*.md")
             .filter(post => !post.data.featured)
             // Filter out draft posts in production
-            .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft)
+            .filter(post => !hideDrafts || !post.data.draft)
             .sort((a, b) => b.date - a.date);
     });
 
@@ -594,7 +595,7 @@ eleventyConfig.addFilter("title", function(str) {
     eleventyConfig.addCollection("categories", function(collection) {
         const posts = collection.getFilteredByGlob("src/blog/**/*.md")
             // Filter out draft posts in production
-            .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft);
+            .filter(post => !hideDrafts || !post.data.draft);
         
         const categoriesSet = new Set();
         posts.forEach(post => {
@@ -706,7 +707,7 @@ eleventyConfig.addFilter("title", function(str) {
     eleventyConfig.addCollection("activities", function(collection) {
       const posts = collection.getFilteredByGlob("src/blog/**/*.md")
           // Filter out draft posts in production
-          .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft);
+          .filter(post => !hideDrafts || !post.data.draft);
       
       const activitiesSet = new Set();
       
@@ -728,10 +729,10 @@ eleventyConfig.addFilter("title", function(str) {
     });
 
     // Add destinations collection
-    eleventyConfig.addCollection("destinations", function(collection) {
+    eleventyConfig.addCollection("legacyDestinations", function(collection) {
       const posts = collection.getFilteredByGlob("src/blog/**/*.md")
           // Filter out draft posts in production
-          .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft);
+          .filter(post => !hideDrafts || !post.data.draft);
       
       const destinationsSet = new Set();
       
@@ -761,7 +762,7 @@ eleventyConfig.addFilter("title", function(str) {
     // Similarly, add a collection for travel types
     eleventyConfig.addCollection("travelTypes", function(collection) {
       const posts = collection.getFilteredByGlob("src/blog/**/*.md")
-          .filter(post => process.env.ELEVENTY_ENV !== "production" || !post.data.draft);
+          .filter(post => !hideDrafts || !post.data.draft);
       
       const travelTypesSet = new Set();
       
@@ -830,6 +831,7 @@ eleventyConfig.addFilter("title", function(str) {
       return 0;
     });
 
+    require("./lib/frontend/register")(eleventyConfig);
     return {
         dir: {
             input: "src",

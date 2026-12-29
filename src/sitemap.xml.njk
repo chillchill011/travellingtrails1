@@ -6,7 +6,7 @@ eleventyExcludeFromCollections: true
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {# Public entry points only. Do not include noindex utilities such as search or form success. #}
-  {% set mainPaths = ["/", "/blog/", "/explore/", "/categories/", "/about/", "/team/", "/contact/", "/sitemap/", "/privacy-policy/", "/gear-guide/"] %}
+  {% set mainPaths = ["/", "/blog/", "/explore/", "/categories/", "/about/", "/team/", "/contact/", "/sitemap/", "/privacy-policy/", "/gear-guide/", "/activities/", "/travel-types/", "/tags/", "/ride/"] %}
   {% for entry in mainPaths %}
   <url><loc>{{ site.url }}{{ entry }}</loc></url>
   {% endfor %}
@@ -32,4 +32,5 @@ eleventyExcludeFromCollections: true
   {% for authorPage in collections.authorPages %}
   <url><loc>{{ site.url }}/authors/{{ authorPage.slug }}/</loc></url>
   {% endfor %}
+{% for list in [collections.activityList, collections.travelTypeList, collections.tagList] %}{% for g in list %}<url><loc>{{ site.url }}{{ g.url }}</loc></url>{% endfor %}{% endfor %}
 </urlset>

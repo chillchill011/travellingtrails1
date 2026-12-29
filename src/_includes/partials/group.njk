@@ -1,0 +1,12 @@
+{# Shared page for one destination, activity, travel type, category or tag. Expects: group, kind = {label, plural, url} #}
+{% from "components/breadcrumbs.njk" import breadcrumbs %}{% from "components/story-card.njk" import storyCard %}{% from "components/place-card.njk" import placeCard %}
+<header class="cover cover--group{% if not group.image %} cover--plain{% endif %}" data-cover><div class="pin">
+{% if group.image %}<div class="scene"><img src="{{ group.image | url }}" alt="{{ group.alt }}" fetchpriority="high"{% if group.image | depth %} data-depth="{{ group.image | depth }}"{% endif %}><canvas aria-hidden="true"></canvas></div><div class="veil"></div>{% endif %}
+<div class="wrap cover__in"><h1 data-words>{{ group.name }}</h1><p class="cover__lead">{{ group.posts | length }} {{ "story" if (group.posts | length) == 1 else "stories" }}{% if group.at %}, {{ group.at | kmFrom(site.home) }} km from {{ site.home.name }} as the crow flies{% endif %}</p></div></div></header>
+{% set a = group.posts | uniq("activities") %}{% set t = group.posts | uniq("travelType") %}{% set r = group.posts | uniq("rideMode") %}{% set d = group.posts | uniq("duration") %}
+{% if kind.facts and (a.length or t.length or r.length or d.length) %}<dl class="overview wrap">
+{% if d.length %}<div><dt>Time we took</dt><dd>{{ d | join(", ") }}</dd></div>{% endif %}
+{% if a.length %}<div><dt>Things to do</dt><dd>{% for x in a %}<a href="{{ ('/activities/' + (x | slug) + '/') | url }}">{{ x | label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+{% if t.length %}<div><dt>Good for</dt><dd>{% for x in t %}<a href="{{ ('/travel-types/' + (x | slug) + '/') | url }}">{{ x | label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+{% if r.length %}<div><dt>Getting around</dt><dd>{{ r | join(", ") }}</dd></div>{% endif %}</dl>{% endif %}
+<section class="wrap sec"><h2 class="mid">{{ "The story" if (group.posts | length) == 1 else "The stories" }}</h2>{% if (group.posts | length) == 1 %}<div class="solo">{{ storyCard(group.posts[0], "side") }}</div>{% else %}<div class="grid">{% for p in group.posts %}{{ storyCard(p) }}{% endfor %}</div>{% endif %}</section>

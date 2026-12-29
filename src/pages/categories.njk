@@ -1,0 +1,8 @@
+---
+title: "Travel Experiences | Travelling Trails"
+description: "Browse Travelling Trails by experience, including motorcycle touring, heritage visits, photography and weekend escapes across Maharashtra."
+permalink: /categories/index.html
+section: /categories/
+---
+{% from "partials/page-head.njk" import pageHead %}{{ pageHead([{ label: "Home", url: "/" }, { label: "Experiences" }], "Discover your kind of adventure", "Follow your curiosity.", description) }}
+{% set groups = collections.categoryList %}{% set here = "/categories/" %}{% include "partials/kinds.njk" %}

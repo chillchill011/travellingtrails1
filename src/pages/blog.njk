@@ -1,0 +1,13 @@
+---
+title: "Travel Journal and Motorcycle Rides | Travelling Trails"
+description: "Explore firsthand travel stories from Maharashtra, including motorcycle rides, heritage visits, coastal journeys and honest notes from the road."
+permalink: /blog/index.html
+section: /blog/
+---
+{% from "partials/page-head.njk" import pageHead %}{% from "components/story-card.njk" import storyCard %}
+{% set all = collections.post | newest %}{% set picks = all | featured | take(3) %}
+{{ pageHead([{ label: "Home", url: "/" }, { label: "Journal" }], "The travel journal", "Stories from the road.", description) }}
+{% if picks.length %}<section class="wrap block"><h2 class="mid">Editor’s picks</h2><div class="picks">{% for p in picks %}{{ storyCard(p, "lead" if loop.first else "side") }}{% endfor %}</div></section>{% endif %}
+<section class="wrap block"><h2 class="mid">All journeys</h2>
+<nav class="chips" aria-label="Filter by category" data-chips><a href="{{ '/blog/' | url }}" data-value="" aria-current="true">All</a>{% for c in collections.categoryList %}<a href="{{ c.url | url }}" data-value="{{ c.name }}">{{ c.name }} <small>{{ c.posts | length }}</small></a>{% endfor %}</nav>
+<div class="grid" data-results data-archive>{% for p in all %}{{ storyCard(p) }}{% endfor %}</div>{% if all.length > 9 %}<p class="archive-more"><button type="button" class="btn btn--line needs-js" data-load-more hidden>Load more stories</button></p>{% endif %}</section>

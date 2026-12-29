@@ -1,0 +1,11 @@
+{# journeyMap(destinations, home): a chart of how far each place is from home, in its true direction. Drawn at build time, no map service. #}
+{% macro journeyMap(places, home) %}{% set c = places | chart(home) %}{% if c.pins.length %}
+<div class="chart" data-chart><svg viewBox="-520 -500 1040 1000" role="group" aria-label="Destinations by distance and direction from {{ home.name }}">
+<g class="chart__rings">{% for r in c.rings %}<circle r="{{ r.r }}"/><text y="{{ -r.r - 8 }}">{{ r.km }} km</text>{% endfor %}</g>
+<g class="chart__north"><path d="M0-488v-24m0 0-7 9m7-9 7 9" transform="translate(455 90)"/><text x="455" y="-430">N</text></g>
+{% for p in c.pins %}{% if p.km %}<path class="chart__line" d="M0 0 {{ p.ox }} {{ p.oy }}"/>{% endif %}{% endfor %}
+<circle class="chart__home" r="9"/><text class="chart__homename" y="34">{{ home.name }}</text>
+{% for p in c.pins %}<a href="{{ p.url | url }}" class="pin" data-pin="{{ p.slug }}" transform="translate({{ p.x }} {{ p.y }})"><title>{{ p.name }}, {{ p.km }} km from {{ home.name }}</title><circle r="22"/><text y="6">{{ loop.index }}</text></a>{% endfor %}
+</svg>
+<ol class="chart__list">{% for p in c.pins %}<li data-pin="{{ p.slug }}"><a href="{{ p.url | url }}"><i>{{ loop.index }}</i><b>{{ p.name }}</b><span>{% if p.km %}{{ p.km }} km{% else %}Home{% endif %}</span></a></li>{% endfor %}</ol></div>
+{% endif %}{% endmacro %}

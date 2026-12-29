@@ -1,0 +1,20 @@
+/* Design tokens. Change the look here; nothing below this file holds a raw brand value. */
+:root{
+  color-scheme:light;
+  /* colour */
+  --bg:#fff;--alt:#f3f2ef;--card:#fff;--line:#e3e1db;--ink:#19191b;--mute:#55565a;--accent:#2c6486;--accent-soft:#dfeaf0;
+  --solid:#19191b;--on-solid:#fff;--bar:rgba(255,255,255,.94);--night:#141416;--sand:#d9a27e;--warm:#b85f2b;
+  /* type */
+  --head:Outfit,system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --head-weight:600;--head-track:-.035em;--display-track:-.05em;--body-size:17px;--read-size:clamp(17.5px,1.3vw,19.5px);--read-line:1.75;
+  /* space */
+  --pad:clamp(20px,5vw,64px);--gap:22px;--section:clamp(68px,8.5vw,128px);--wide:1360px;--measure:720px;
+  /* shape */
+  --r-s:10px;--r:14px;--r-l:22px;--r-pill:99px;--lift:0 24px 50px -24px rgba(0,0,0,.45);
+  /* motion */
+  --ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.7,0,.2,1);--fast:.25s;--mid:.5s;--slow:1.1s;
+}
+/* Alternative typeface: <html data-type="lato">, set by "typeface" in src/_data/site.json */
+:root[data-type=lato]{--head:Lato,system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif;--head-weight:900;--head-track:-.022em;--display-track:-.032em;--read-line:1.8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161617;--alt:#1d1d1f;--card:#1f2022;--line:#313236;--ink:#f4f2ed;--mute:#b0afab;--accent:#d9a27e;--accent-soft:#3a2f28;--solid:#e9e4db;--on-solid:#19191b;--bar:rgba(30,30,32,.94);--warm:#e58a55}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161617;--alt:#1d1d1f;--card:#1f2022;--line:#313236;--ink:#f4f2ed;--mute:#b0afab;--accent:#d9a27e;--accent-soft:#3a2f28;--solid:#e9e4db;--on-solid:#19191b;--bar:rgba(30,30,32,.94);--warm:#e58a55}

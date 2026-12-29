@@ -1,0 +1,14 @@
+---
+title: "Destinations and Scenic Routes | Travelling Trails"
+description: "Discover places featured on Travelling Trails, from scenic ghats and historic forts to coastal roads, through personal stories and route inspiration."
+permalink: /explore/index.html
+section: /explore/
+---
+{% from "partials/page-head.njk" import pageHead %}{% from "components/place-card.njk" import placeCard %}{% from "components/filter-bar.njk" import filterBar %}{% from "components/journey-map.njk" import journeyMap %}
+{% set list = collections.destinations %}
+{% set places = [] %}{% for g in list %}{% set places = (places.push({ value: g.slug, label: g.name }), places) %}{% endfor %}
+{% set acts = [] %}{% for g in collections.activityList %}{% set acts = (acts.push({ value: g.name, label: g.name }), acts) %}{% endfor %}
+{{ pageHead([{ label: "Home", url: "/" }, { label: "Destinations" }], "Find your next detour", "Places worth exploring.", description) }}
+<div class="wrap">{{ filterBar({ label: "Search destinations", placeholder: "Places or activities", noun: ["destination", "destinations"], count: list.length, dates: true, selects: [{ name: "destination", label: "Destination", all: "All destinations", options: places }, { name: "activity", label: "Activity", all: "All activities", options: acts }] }) }}
+<div class="tiles" data-results>{% for g in list %}{{ placeCard(g) }}{% endfor %}<p class="none" hidden>No places match that yet. Try fewer filters.</p></div></div>
+<section class="wrap sec"><header class="hd"><div><p class="eye">Find your bearings</p><h2 data-words>The map of our journeys.</h2></div><div><p>Every place we’ve written about, by its direction and straight-line distance from {{ site.home.name }}.</p></div></header>{{ journeyMap(list, site.home) }}{% include "partials/street-map.njk" %}</section>

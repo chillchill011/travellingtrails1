@@ -1,33 +1,14 @@
 ---
-layout: base
 title: "About the Writer | Travelling Trails"
-permalink: /about/index.html
 description: "Meet the rider behind Travelling Trails and discover how unexpected detours, memorable places and personal experiences shape the stories."
+permalink: /about/index.html
+pageClass: about
+section: /about/
 ---
-
-<div class="tt-about-page max-w-4xl mx-auto px-4 py-8">
-  <header class="tt-page-header"><p class="tt-eyebrow">The people behind the trails</p><h1>Every trail tells a story.</h1><p>Meet the writer behind Travelling Trails and the roads that keep us exploring.</p></header>
-  <!-- Hero Image Section -->
-  <figure class="single-image tt-about-image mb-8">
-    <div class="image-container rounded-lg overflow-hidden shadow-lg">
-      <img 
-        src="/assets/images/travelling-trails-about-us.jpeg" 
-        alt="Jalbaug Villa Backwater photo taken in the morning" 
-        class="w-full h-auto object-cover"
-        loading="lazy"
-        onerror="if (!this.src.includes('placeholder.jpg')) { this.src='/assets/images/placeholder.jpg'; this.alt='Travelling Trails'; this.onerror = null; }"
-      >
-    </div>
-    <figcaption class="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-      <span class="block">Jalbaug Villa Backwater photo taken in the morning</span>
-      <span class="block text-xs mt-1">Photo by: Aniket</span>
-    </figcaption>
-  </figure>
-
-
-
-
-  <div class="prose prose-lg dark:prose-invert max-w-none">
+{% from "partials/page-head.njk" import pageHead %}{% from "components/icons.njk" import icon %}
+{{ pageHead(null, "The people behind the trails", "Every trail tells a story.", description) }}
+<figure class="about-photo"><div class="ph" data-alive{% if site.aboutImage | depth %} data-depth="{{ site.aboutImage | depth }}"{% endif %}><img src="{{ site.aboutImage | url }}" alt="A small boat on still backwater in the early morning" {{ site.aboutImage | wh | safe }}></div><figcaption>Jalbaug Villa Backwater photo taken in the morning <span class="credit">Photo: Aniket</span></figcaption></figure>
+<div class="prose">
     <h2 class="text-2xl font-bold text-gray-900 dark:text-white">The Journey Behind the Stories</h2>
     
     <p>
@@ -86,4 +67,3 @@ description: "Meet the rider behind Travelling Trails and discover how unexpecte
       Ride on. Trek further. Discover more.
     </p>
   </div>
-</div>

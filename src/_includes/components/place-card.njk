@@ -1,0 +1,4 @@
+{% from "components/icons.njk" import icon %}
+{% macro placeCard(g, cls="") %}
+<a href="{{ g.url | url }}" class="place ph {{ cls }}{% if not g.image %} place--plain{% endif %}" data-item data-destination="{{ g.slug }}" data-activities="{{ g.posts | uniq('activities') | join('|') }}" data-date="{{ g.posts[0].date | isoDate }}" data-text="{{ g.name }} {{ g.posts | uniq('activities') | join(' ') }} {{ g.posts | uniq('title') | join(' ') }}"{% if g.image and (g.image | depth) %} data-depth="{{ g.image | depth }}"{% endif %}>{% if g.image %}<img src="{{ g.image | url }}" alt="" loading="lazy" {{ g.image | wh | safe }}>{% endif %}<span class="place__text"><small>{{ g.posts | length }} {{ "story" if (g.posts | length) == 1 else "stories" }}</small><b>{{ g.name }}</b></span><span class="place__go">{{ icon("arrow") }}</span></a>
+{% endmacro %}

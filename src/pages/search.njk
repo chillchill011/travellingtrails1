@@ -1,0 +1,10 @@
+---
+title: "Search Travel Stories | Travelling Trails"
+description: "Find Travelling Trails stories by destination or experience, from motorcycle rides and heritage visits to weekend escapes."
+permalink: /search/index.html
+---
+{% from "partials/page-head.njk" import pageHead %}{% from "components/filter-bar.njk" import filterBar %}{% from "components/story-card.njk" import storyCard %}
+{% set all = collections.post | newest %}{% set cats = [] %}{% for g in collections.categoryList %}{% set cats = (cats.push({ value: g.name, label: g.name }), cats) %}{% endfor %}
+{{ pageHead(null, "Find a story", "Where to next?", description) }}
+<div class="wrap">{{ filterBar({ label: "Search stories", placeholder: "Try Kolhapur, waterfalls, camping", noun: ["story", "stories"], count: all.length, dates: true, selects: [{ name: "category", label: "Category", all: "All categories", options: cats }] }) }}
+<div class="grid" data-results>{% for p in all %}{{ storyCard(p, "", "h3", true) }}{% endfor %}<p class="none" hidden>Nothing yet. Try a place, like Pune or Raigad.</p></div></div>

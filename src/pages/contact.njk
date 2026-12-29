@@ -1,0 +1,12 @@
+---
+title: Contact Us | Travelling Trails
+description: "Have a question about a Travelling Trails story or want to share a travel experience? Send us a message and get in touch."
+permalink: /contact/index.html
+section: /contact/
+hideNewsletter: true
+---
+{% from "partials/page-head.njk" import pageHead %}{% from "components/icons.njk" import icon %}
+{{ pageHead(null, "Start a conversation", "Say hello.", description) }}
+<div class="wrap contact"><form name="contact" method="POST" action="/success/" {% if not site.isPreview %}data-netlify="true" netlify-honeypot="bot-field"{% endif %} class="form">{% if not site.isPreview %}<input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty <input name="bot-field"></label></p>{% endif %}
+<label><span>Your name</span><input name="name"{% if site.isPreview %} disabled{% endif %} autocomplete="name" required></label><label><span>Email address</span><input name="email"{% if site.isPreview %} disabled{% endif %} type="email" autocomplete="email" required></label><label class="wide"><span>Subject</span><input name="subject"{% if site.isPreview %} disabled{% endif %}></label><label class="wide"><span>Message</span><textarea name="message"{% if site.isPreview %} disabled{% endif %} rows="7" required></textarea></label><button class="btn"{% if site.isPreview %} disabled{% endif %}>Send message {{ icon("arrow") }}</button>{% if site.isPreview %}<p>Contact form disabled on the design preview.</p>{% endif %}</form>
+<aside><h2 class="mid">Rather write directly?</h2><p><a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a></p><p>Based in Maharashtra, India</p><p><a class="go" href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer">Follow on Instagram <i>{{ icon("arrow") }}</i></a></p></aside></div>

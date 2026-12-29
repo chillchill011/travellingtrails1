@@ -1,0 +1,13 @@
+---
+title: Ride the road
+description: An optional 3D ride past every story in the journal.
+permalink: /ride/index.html
+pageClass: ride
+---
+{% set all = collections.post | newest %}{% set shown = [] %}{% for p in all %}{% if (p.data.featuredImage | exists) and shown.length < 10 %}{% set shown = (shown.push(p), shown) %}{% endif %}{% endfor %}
+<link rel="stylesheet" href="{{ '/assets/css/ride.css' | url }}">
+<section class="world" data-world data-module="/assets/js/ride.js" style="--n:{{ shown | length }}"><div class="view"><canvas aria-hidden="true"></canvas><h1>Take the scenic route</h1>
+<div class="open"><p>Real roads, wrong turns and the places we stopped.<span> Scroll to ride.</span></p></div>
+<div class="stops">{% for p in shown %}{% set where = (p.data.destination or p.data.title) | stops | first %}{% set km = p.data.routeGallery | rideKm %}<article class="stop" data-photo="{{ p.data.featuredImage | url }}" data-place="{{ where }}"{% if km %} data-km="{{ km }}"{% endif %}><img src="{{ p.data.featuredImage | url }}" alt="{{ p.data.imageAlt }}" loading="lazy"><h2>{{ where }}</h2><p>{{ p.data.description }}</p><a class="btn btn--light" href="{{ p.url | url }}">Stop here<span class="sr"> and read {{ p.data.title }}</span></a></article>{% endfor %}</div>
+<div class="finish"><h2>{{ all | length }} rides and counting</h2><a class="btn btn--light" href="{{ '/blog/' | url }}">See them all</a></div>
+<div class="dash"><button type="button" class="drive" aria-pressed="false">Ride for me</button><nav class="route" aria-label="Rides along the road">{% for p in shown %}<a href="{{ p.url | url }}"><span>{{ (p.data.destination or p.data.title) | stops | first }}</span></a>{% endfor %}</nav></div></div></section>

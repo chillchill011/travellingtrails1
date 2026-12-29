@@ -1,0 +1,12 @@
+---
+pagination: { data: collections.destinations, size: 1, alias: group }
+permalink: "/destinations/{{ group.slug }}/index.html"
+pageClass: group
+section: /explore/
+kind: { label: "Destination", plural: "Destinations", url: "/explore/", facts: true }
+eleventyComputed: { title: "{{ group.name }} Travel Stories | Travelling Trails", description: "Discover {{ group.name }} through {{ group.posts | length }} Travelling Trails stories, with photographs, route notes and firsthand impressions." }
+---
+{% include "partials/group.njk" %}
+{% from "components/place-card.njk" import placeCard %}{% set near = collections.destinations | nearest(group) %}{% if near.length %}<section class="wrap sec sec--tight"><h2 class="mid">Nearby places</h2><div class="tiles tiles--three">{% for g in near %}{{ placeCard(g) }}{% endfor %}</div></section>{% endif %}
+
+{% if group.at %}<section class="wrap sec"><h2 class="mid">Find {{ group.name }} on the map</h2>{% set list = [group] %}{% include "partials/street-map.njk" %}</section>{% endif %}

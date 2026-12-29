@@ -1,0 +1,11 @@
+---
+title: Adventure Gear Guide | Travelling Trails
+description: Essential gear recommendations for motorcycle touring, hiking, and outdoor adventures.
+permalink: /gear-guide/index.html
+---
+{% from "partials/page-head.njk" import pageHead %}{% from "components/affiliate-gallery.njk" import productCard, disclosure %}
+{{ pageHead([{ label: "Home", url: "/" }, { label: "Gear guide" }], "Packed and tested", "What rides with us.", description) }}
+<div class="wrap">{{ disclosure() }}</div>
+{% set status = { "owned": "Owned and tested", "recommended": "Recommended", "affiliate": "Affiliate", "owned-affiliate": "Owned and tested, affiliate link" } %}
+{% for c in [["moto-protection", "Motorcycle protection"], ["moto-comfort", "Motorcycle comfort"], ["moto-luggage", "Motorcycle luggage"], ["photography", "Photography"], ["hiking-equipment", "Hiking equipment"], ["camping", "Camping"]] %}{% set items = gear | values | inCategory(c[0]) %}{% if items.length %}
+<section class="wrap block"><h2 class="mid">{{ c[1] }}</h2><div class="products">{% for g in items %}{{ productCard({ src: g.image, title: g.title, description: g.description, ownershipStatus: status[g.status], price: g.priceRange, buyUrl: g.purchaseLink, experience: g.experience, pros: g.pros, cons: g.cons }) }}{% endfor %}</div></section>{% endif %}{% endfor %}
