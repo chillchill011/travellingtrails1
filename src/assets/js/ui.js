@@ -123,6 +123,13 @@ const filter = { select: "[data-filter]", mount(form, c) {
   c.on(form, "input", apply); c.on(form, "submit", (e) => { e.preventDefault(); apply(e); $("[data-results]").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }); }); c.on(form, "reset", () => setTimeout(() => apply({}))); apply();
 } };
 const chips = { select: "[data-chips]", mount(el, c) { const cards = $$("[data-results] [data-item]"); c.on(el, "click", (e) => { const a = e.target.closest("a"); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); const set = () => { $$("a", el).forEach((b) => (b === a ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"))); cards.forEach((k) => (k.hidden = !!a.dataset.value && k.dataset.category !== a.dataset.value)); }; set(); }); } };
+const journal = { select: "[data-journal]", mount(el,c) {
+ const cards=$$("[data-results] [data-item]",el),cat=$("[data-journal-category]",el),writer=$("[data-journal-writer]",el),empty=$("[data-journal-empty]",el),status=$("[data-journal-status]",el);
+ let category="",author="";
+ function apply(){let n=0;for(const card of cards){const d=card.dataset;card.hidden=!!((category&&d.category!==category)||(author&&!(d.writers||"").split("|").includes(author)));if(!card.hidden)n++;}empty.hidden=n>0;status.textContent=n+" matching "+(n===1?"story":"stories");}
+ function bind(nav,assign){if(!nav)return;c.on(nav,"click",e=>{const a=e.target.closest("a[data-value]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();e.stopPropagation();$$("a",nav).forEach(x=>x===a?x.setAttribute("aria-current","true"):x.removeAttribute("aria-current"));assign(a.dataset.value);apply();});}
+ bind(cat,x=>category=x);bind(writer,x=>author=x);apply();
+} };
 const chart = { select: "[data-chart]", mount(el, c) { const all = $$("[data-pin]", el), on = (e) => { const p = e.target.closest("[data-pin]"); all.forEach((x) => x.classList.toggle("is-on", !!p && x.dataset.pin === p.dataset.pin)); }; c.on(el, "pointerover", on); c.on(el, "focusin", on); c.on(el, "pointerleave", () => all.forEach((x) => x.classList.remove("is-on"))); } };
 // Maps start when they come near the screen. Until then, and if anything fails, their places stay a list of links.
 const maps = { select: "[data-map]", mount(el, c) { const near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; near.disconnect(); import("./map.js").then((m) => m.mount(el, c, () => visible)).catch(() => el.classList.remove("is-live")); }, { rootMargin: "400px" }); near.observe(el); c.end(() => near.disconnect()); } };
@@ -133,4 +140,4 @@ const share = { select: ".share", mount(el, c) { const say = $("[role=status]", 
 // The real endpoints are connected during integration. Until then the preview only shows the thank-you state.
 const forms = { select: "[data-form]", mount(f, c) { c.on(f, "submit", (e) => { if (!site.preview) return; e.preventDefault(); $("[role=status]", f).textContent = f.dataset.form + " (Preview only: nothing was sent.)"; f.reset(); }); } };
 
-export const features = [slides, contents, wrapImages, filter, chips, chart, maps, year, ride, share, forms];
+export const features = [slides, contents, wrapImages, filter, chips, journal, chart, maps, year, ride, share, forms];

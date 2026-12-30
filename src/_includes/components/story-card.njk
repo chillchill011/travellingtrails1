@@ -1,12 +1,12 @@
-{% from "components/icons.njk" import icon %}
+{% from "components/icons.njk" import icon %}{% from "components/author-bio.njk" import avatar %}
 {# storyCard(post, kind): kind is "", "lead" or "side". Works without a photo. #}
 {% macro storyCard(post, kind="", heading="h3", fullText=false) %}
-{% set d = post.data %}{% set src = d.thumbnailImage or d.featuredImage %}{% set photo = src | exists %}
-<article class="card{% if kind %} card--{{ kind }}{% endif %}{% if not photo %} card--text{% endif %}" data-item data-category="{{ d.categories }}" data-destination="{{ d.destination | destinationSlug }}" data-activities="{{ d.activities | list | join('|') }}" data-date="{{ post.date | isoDate }}" data-text="{{ d.title }} {{ d.description }} {{ d.destination }} {{ d.categories }} {{ d.activities | list | join(' ') }} {{ d.tags | topics | join(' ') }}{% if fullText %} {{ post.templateContent | striptags }}{% endif %}">
+{% set d = post.data %}{% set writers = d | postWriters(authors) %}{% set activeWriters = collections.post | publishedWriters(authors) %}{% set src = d.thumbnailImage or d.featuredImage %}{% set photo = src | exists %}
+<article class="card{% if kind %} card--{{ kind }}{% endif %}{% if not photo %} card--text{% endif %}" data-item data-category="{{ d.categories }}" data-writers="{{ d | authorIds | join('|') }}" data-destination="{{ d.destination | destinationSlug }}" data-activities="{{ d.activities | list | join('|') }}" data-date="{{ post.date | isoDate }}" data-text="{{ d.title }} {{ d | writerNames(authors) }} {{ d.description }} {{ d.destination }} {{ d.categories }} {{ d.activities | list | join(' ') }} {{ d.tags | topics | join(' ') }}{% if fullText %} {{ post.templateContent | striptags }}{% endif %}">
 {% if photo %}<div class="ph"><img src="{{ src | url }}" alt="{{ d.thumbnailAlt or d.imageAlt or '' }}" loading="lazy" {{ src | wh | safe }}>{% if d.featured %}<span class="tag">Editor’s pick</span>{% endif %}</div>{% endif %}
 <div class="card__text"><p class="card__meta"><span>{{ d.categories }}</span><time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time></p>
 <{{ heading }} class="card__title"><a href="{{ post.url | url }}">{{ d.title }}</a></{{ heading }}>
 {% if d.description %}<p class="card__excerpt">{{ d.description }}</p>{% endif %}
-<span class="more" aria-hidden="true">Read the story {{ icon("arrow") }}</span></div>
+{% if activeWriters.length > 1 %}<div class="more card-writers"><span class="writer-names">{% for w in writers %}{% if w.registered %}<a class="writer-credit" href="{{ ('/authors/' + w.slug + '/') | url }}">{{ avatar(w, w.slug, 30) }}<span>{{ w.name }}</span></a>{% else %}<span class="writer-credit">{{ avatar(w, w.slug, 30) }}{{ w.name }}</span>{% endif %}{% endfor %}</span><span aria-hidden="true">{{ icon("arrow") }}</span></div>{% else %}<span class="more" aria-hidden="true">Read the story {{ icon("arrow") }}</span>{% endif %}</div>
 </article>
 {% endmacro %}

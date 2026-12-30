@@ -1,5 +1,5 @@
 {# Shared page for one destination, activity, travel type, category or tag. Expects: group, kind = {label, plural, url} #}
-{% from "components/breadcrumbs.njk" import breadcrumbs %}{% from "components/story-card.njk" import storyCard %}{% from "components/place-card.njk" import placeCard %}
+{% from "components/breadcrumbs.njk" import breadcrumbs %}{% from "components/story-card.njk" import storyCard with context %}{% from "components/place-card.njk" import placeCard %}
 <header class="head wrap">{{ breadcrumbs([{ label: "Home", url: "/" }, { label: kind.plural, url: kind.url }, { label: group.name }]) }}<h1>{{ group.name }}</h1><p class="head__lead">{{ group.posts | length }} {{ "story" if (group.posts | length) == 1 else "stories" }}{% if group.at %}, {{ group.at | kmFrom(site.home) }} km from {{ site.home.name }} as the crow flies{% endif %}</p></header>
 {% set a = group.posts | uniq("activities") %}{% set t = group.posts | uniq("travelType") %}{% set r = group.posts | uniq("rideMode") %}{% set d = group.posts | uniq("duration") %}
 {% if kind.facts and (a.length or t.length or r.length or d.length) %}<dl class="overview wrap">

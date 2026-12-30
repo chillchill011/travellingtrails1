@@ -3,7 +3,7 @@ title: "Travelling Trails | Motorcycle Rides and Travel Stories"
 permalink: /index.html
 pageClass: home
 ---
-{% from "components/icons.njk" import icon %}{% from "components/story-card.njk" import storyCard %}{% from "components/place-card.njk" import placeCard %}
+{% from "components/icons.njk" import icon %}{% from "components/story-card.njk" import storyCard with context %}{% from "components/place-card.njk" import placeCard %}
 {% set all = collections.post | newest %}{% set picks = all | featured | take(3) %}{% if not picks.length %}{% set picks = all | take(3) %}{% endif %}
 <section class="hero"><div class="wrap"><p class="eye">Discover. Wander. Repeat.</p><h1>Take the scenic route.</h1><p class="hero__text">Real roads. Unexpected detours. Stories from the places we stopped to explore.</p>
 <div class="acts"><a class="btn" href="{{ '/blog/' | url }}">Explore stories {{ icon("arrow") }}</a><a class="btn btn--line" href="{{ '/explore/' | url }}">Find destinations {{ icon("arrow") }}</a></div>
