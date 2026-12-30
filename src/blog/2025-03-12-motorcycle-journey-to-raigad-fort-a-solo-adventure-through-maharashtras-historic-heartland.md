@@ -2,10 +2,12 @@
 draft: false
 featured: false
 date: 2025-03-08T17:25:00.000Z
+lastModified: 2026-12-30T23:21:00.000+05:30
 title: "Motorcycle Journey to Raigad Fort: A Solo Adventure Through
   Maharashtra's Historic Heartland"
-description: "A 280 km ride to Raigad Fort via Tamhini Ghat, revisiting a place I remembered from childhood and finding a few surprises along the way."
-author: aniket
+description: A 280 km ride to Raigad Fort via Tamhini Ghat, revisiting a place I
+  remembered from childhood and finding a few surprises along the way.
+author: aniket-d
 destination: Raigad Fort
 coordinates:
   latitude: 18.22917457573863
@@ -29,7 +31,7 @@ featuredImage: /assets/images/raigad-fort-distance.jpg
 imageAlt: Majestic Raigad Fort perched atop a hill in Maharashtra, commanding a
   breathtaking view of the surrounding valleys - the historic capital of the
   Maratha Empire established by Chhatrapati Shivaji Maharaj
-imageCredit: Aniket
+imageCredit: Aniket D
 thumbnailImage: /assets/images/raigad-fort-distance-thumb.jpg
 gallery: []
 routeGallery:
