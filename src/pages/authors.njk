@@ -6,4 +6,4 @@ section: /about/
 ---
 {% from "partials/page-head.njk" import pageHead %}{% from "components/author-bio.njk" import avatar, socials %}
 {{ pageHead([{ label: "Home", url: "/" }, { label: "Meet the team" }], "Behind the camera", "Meet the traveller behind the trails.", description) }}
-<div class="wrap people">{% for a in authors | values %}<article class="person">{{ avatar(a, a.slug, 128) }}<div><h2><a href="{{ ('/authors/' + a.slug + '/') | url }}">{{ a.name }}</a></h2>{% if a.role %}<p class="eye">{{ a.role }}</p>{% endif %}<p>{{ a.shortBio or a.bio }}</p>{{ socials(a) }}</div></article>{% endfor %}</div>
+<div class="wrap people">{% for a in collections.authorPages %}<article class="person">{{ avatar(a, a.slug, 128) }}<div><h2><a href="{{ ('/authors/' + a.slug + '/') | url }}">{{ a.name }}</a></h2>{% if a.role %}<p class="eye">{{ a.role }}</p>{% endif %}<p>{{ a.shortBio or a.bio }}</p>{{ socials(a) }}</div></article>{% endfor %}</div>

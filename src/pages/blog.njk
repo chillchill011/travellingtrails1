@@ -8,7 +8,7 @@ section: /blog/
 {% set all = collections.post | newest %}{% set picks = all | featured | take(3) %}
 {{ pageHead([{ label: "Home", url: "/" }, { label: "Journal" }], "The travel journal", "Stories from the road.", description) }}
 {% if picks.length %}<section class="wrap block"><h2 class="mid">Editor’s picks</h2><div class="picks">{% for p in picks %}{{ storyCard(p, "lead" if loop.first else "side") }}{% endfor %}</div></section>{% endif %}
-<section class="wrap block" data-journal><h2 class="mid">All journeys</h2>{% set writers = all | publishedWriters(authors) %}
+<section class="wrap block" data-journal><h2 class="mid">All journeys</h2>{% set writers = all | publishedWriters(collections.authorPages) %}
 <nav class="chips" aria-label="Filter by category" data-journal-category><a href="{{ '/blog/' | url }}" data-value="" aria-current="true">All</a>{% for c in collections.categoryList %}<a href="{{ c.url | url }}" data-value="{{ c.name }}">{{ c.name }} <small>{{ c.posts | length }}</small></a>{% endfor %}</nav>
 {% if writers.length > 1 %}<div class="writer-filter"><p class="eye">Writer</p><nav class="chips writer-chips" aria-label="Filter by writer" data-journal-writer><a href="{{ '/blog/' | url }}" data-value="" aria-current="true">Everyone</a>{% for w in writers %}<a href="{{ ('/authors/' + w.slug + '/') | url }}" data-value="{{ w.slug }}">{{ w.name }} <small>{{ w.count }}</small></a>{% endfor %}</nav></div>{% endif %}
 <div class="grid" data-results>{% for p in all %}{{ storyCard(p) }}{% endfor %}</div><p data-journal-empty hidden>No stories match these filters.</p><p class="sr" data-journal-status role="status"></p></section>

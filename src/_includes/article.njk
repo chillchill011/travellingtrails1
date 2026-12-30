@@ -14,7 +14,7 @@ isArticle: true
 {% from "components/share-buttons.njk" import shareButtons %}
 {% from "components/author-bio.njk" import authorBio, avatar %}
 {% from "components/story-card.njk" import storyCard with context %}
-{% set photo = featuredImage | exists %}{% set writer = author | findAuthor(authors) %}{% set writers = {author: author, coAuthors: coAuthors} | postWriters(authors) %}{% set activeWriters = collections.post | publishedWriters(authors) %}
+{% set photo = featuredImage | exists %}{% set writer = author | findAuthor(collections.authorPages) %}{% set writers = {author: author, coAuthors: coAuthors} | postWriters(collections.authorPages) %}{% set activeWriters = collections.post | publishedWriters(collections.authorPages) %}
 <article>
 <header class="head wrap">{{ breadcrumbs([{ label: "Home", url: "/" }, { label: "Journal", url: "/blog/" }, { label: categories or "Story", url: "" }]) }}
 <h1>{{ title }}</h1>{% if description %}<p class="head__lead">{{ description }}</p>{% endif %}
