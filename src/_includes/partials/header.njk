@@ -1,0 +1,14 @@
+{% from "components/icons.njk" import icon, mark %}
+<header class="bar" data-bar>
+<a class="logo" href="{{ '/' | url }}">{{ mark(52, 36) }}{{ site.title }}</a>
+<nav aria-label="Main" id="menu">{% for l in [["/blog/", "Journal"], ["/explore/", "Destinations"], ["/categories/", "Experiences"], ["/about/", "Our Story"], ["/contact/", "Contact"]] %}<a href="{{ l[0] | url }}"{% if section == l[0] %} aria-current="{{ 'page' if page.url == l[0] else 'true' }}"{% endif %}>{{ l[1] }}</a>{% endfor %}</nav>
+<a class="bar__icon" href="{{ '/search/' | url }}" data-search aria-label="Search stories">{{ icon("search") }}</a>
+<button type="button" class="bar__icon bar__sound needs-js" data-sound aria-pressed="false" aria-label="Nature sounds">{{ icon("sound") }}</button>
+<button type="button" class="bar__icon needs-js" data-dial aria-expanded="false" aria-controls="dial" aria-label="Time of day">{{ icon("sun") }}{{ icon("moon") }}</button>
+<button type="button" class="bar__icon burger needs-js" aria-expanded="false" aria-controls="menu" aria-label="Menu">{{ icon("menu") }}</button>
+<i class="read" aria-hidden="true"></i>
+<div class="dial" id="dial" hidden><p><b data-dial-time></b> <span data-dial-phase></span></p><input type="range" min="0" max="1435" step="5" aria-label="Time of day"><p class="dial__ends"><span>Midnight</span><span>Noon</span><span>Midnight</span></p><p class="dial__sky" data-dial-sky></p>
+<div class="dial__pick"><label>Month<select data-dial-month><option value="">Now</option>{% for m in ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] %}<option value="{{ loop.index0 }}">{{ m }}</option>{% endfor %}</select></label><label>Seen from<select data-dial-place><option value="">Your place</option>{% for p in [["Asia/Kolkata", site.home.name], ["Atlantic/Reykjavik", "Reykjavik"], ["Europe/London", "London"], ["America/New_York", "New York"], ["Asia/Tokyo", "Tokyo"], ["Australia/Sydney", "Sydney"]] %}<option value="{{ p[0] }}">{{ p[1] }}</option>{% endfor %}</select></label></div>
+<div class="dial__acts"><button type="button" class="pill" data-dial-now>Back to now</button><button type="button" class="pill" data-sound data-sound-text aria-pressed="false">Turn on sounds</button></div>
+<p class="small dial__more"><button type="button" data-dial-locate>Use my exact location</button><a href="{{ '/the-idea/' | url }}">How this works</a></p><p class="small" data-dial-said role="status"></p></div>
+</header>

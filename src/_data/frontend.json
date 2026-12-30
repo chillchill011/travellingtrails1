@@ -1,0 +1,12 @@
+{
+  "email": "hello@travellingtrails.in",
+  "instagram": "https://www.instagram.com/travellingtrails.in",
+  "typeface": "outfit",
+  "home": {
+    "name": "Pune",
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "zone": "Asia/Kolkata"
+  },
+  "aboutImage": "/assets/images/travelling-trails-about-us.jpeg"
+}

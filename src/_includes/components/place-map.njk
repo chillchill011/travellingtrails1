@@ -1,0 +1,6 @@
+{# placeMap(places, home, here): a street map (Leaflet and OpenStreetMap) with a pin for every place that has coordinates.
+   Pins, photos and links come from the posts. `here` is the slug of a place to centre on. Without JavaScript it is a list of links. #}
+{% macro placeMap(places, home, here) %}{% set list = places | onMap(home) %}{% if list.length %}
+<div class="map" data-map{% if here %} data-here="{{ here }}"{% endif %} data-home='{{ home | json | safe }}'>
+<ul class="map__list">{% for p in list %}<li><a href="{{ p.url | url }}" data-place="{{ p.slug }}" data-lat="{{ p.at.latitude }}" data-lon="{{ p.at.longitude }}" data-km="{{ p.km }}"{% if p.image %} data-image="{{ p.image | url }}"{% endif %} data-stories="{{ p.posts | length }}">{{ p.name }}</a></li>{% endfor %}</ul></div>
+{% endif %}{% endmacro %}

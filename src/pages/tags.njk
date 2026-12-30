@@ -1,0 +1,9 @@
+---
+title: Tags
+description: Smaller threads that run through the journal.
+permalink: /tags/index.html
+section: /categories/
+---
+{% from "partials/page-head.njk" import pageHead %}{{ pageHead([{ label: "Home", url: "/" }, { label: "Tags" }], "Follow a thread", "Everything we’ve tagged.", description) }}
+<nav class="chips chips--sub wrap" aria-label="Ways to browse"><a href="{{ '/categories/' | url }}">Experiences</a><a href="{{ '/activities/' | url }}">Activities</a><a href="{{ '/travel-types/' | url }}">Travel types</a><a href="{{ '/tags/' | url }}" aria-current="page">Tags</a></nav>
+<p class="cloud wrap">{% for g in collections.tagList %}<a href="{{ g.url | url }}" style="--n:{{ g.posts | length }}">{{ g.name }}<small>{{ g.posts | length }}</small></a>{% endfor %}</p>

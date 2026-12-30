@@ -11,3 +11,7 @@ css
 
 # macOS related files
 .DS_Store
+
+# Authored V2 frontend styles, not build output
+!src/assets/css/
+!src/assets/css/*.css

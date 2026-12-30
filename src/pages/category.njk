@@ -1,0 +1,10 @@
+---
+pagination: { data: collections.categoryList, size: 1, alias: group }
+permalink: "/categories/{{ group.slug }}/index.html"
+pageClass: group
+section: /categories/
+kind: { label: "Category", plural: "Experiences", url: "/categories/", facts: false }
+eleventyComputed: { title: "{{ group.name }} Travel Stories | Travelling Trails", description: "Browse {{ group.posts | length }} Travelling Trails stories about {{ group.name | lower }}, with personal experiences, photographs and travel notes." }
+---
+{% include "partials/group.njk" %}
+<section class="wrap sec sec--tight"><h2 class="mid">More experiences</h2><p class="tags">{% for g in collections.categoryList %}{% if g.slug != group.slug %}<a class="pill" href="{{ g.url | url }}">{{ g.name }}</a>{% endif %}{% endfor %}</p></section>

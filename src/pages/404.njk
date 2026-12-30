@@ -1,0 +1,9 @@
+---
+title: Page Not Found | Travelling Trails
+permalink: /404.html
+pageClass: lost
+hideNewsletter: true
+eleventyExcludeFromCollections: true
+---
+{% from "components/icons.njk" import icon %}
+<header class="head wrap head--lost"><p class="eye">Error 404</p><h1>This road ends here.</h1><p class="head__lead">The page has moved, or it was never on the map.</p><p class="acts"><a class="btn" href="{{ '/' | url }}">Back to the start {{ icon("arrow") }}</a><a class="btn btn--line" href="{{ '/search/' | url }}" data-search>Search the stories {{ icon("arrow") }}</a></p></header>

@@ -1,0 +1,8 @@
+---
+title: Activities
+description: Every activity in the journal, with the rides where we tried it.
+permalink: /activities/index.html
+section: /categories/
+---
+{% from "partials/page-head.njk" import pageHead %}{{ pageHead([{ label: "Home", url: "/" }, { label: "Activities" }], "What you came to do", "Pick something to do.", description) }}
+{% set groups = collections.activityList %}{% set here = "/activities/" %}{% include "partials/kinds.njk" %}

@@ -1,0 +1,14 @@
+{# tripOverview({destination, duration, categories, travelType, rideMode, activities}): each row appears only when it has a value #}
+{% macro links(values, base) %}{% for v in values | list %}<a href="{{ ('/' + base + '/' + (v | slug) + '/') | url }}">{{ v | label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
+{% macro tripOverview(t) %}
+{% if t.destination or t.duration or t.categories or (t.travelType | list).length or (t.rideMode | list).length or (t.activities | list).length %}
+<dl class="overview wrap">
+{% if t.destination %}<div><dt>Destination</dt><dd><a href="{{ ('/destinations/' + (t.destination | destinationSlug) + '/') | url }}">{{ t.destination }}</a></dd></div>{% endif %}
+{% if t.duration %}<div><dt>Duration</dt><dd>{{ t.duration }}</dd></div>{% endif %}
+{% if t.categories %}<div><dt>Category</dt><dd>{{ links(t.categories, "categories") }}</dd></div>{% endif %}
+{% if (t.travelType | list).length %}<div><dt>Travel type</dt><dd>{{ links(t.travelType, "travel-types") }}</dd></div>{% endif %}
+{% if (t.rideMode | list).length %}<div><dt>Ride mode</dt><dd>{{ t.rideMode | list | join(", ") }}</dd></div>{% endif %}
+{% if (t.activities | list).length %}<div><dt>Activities</dt><dd>{{ links(t.activities, "activities") }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,39 @@
+{% from "components/analytics.njk" import googleAnalytics %}
+{% from "head-meta.njk" import faviconMeta %}
+    {% set seoTitle = title if title else site.title %}
+    {% set seoDescription = description if description else site.description %}
+    {% set seoCanonical = site.url ~ (page.url | url) %}
+    {% set seoImage = featuredImage if featuredImage else site.socialImage %}
+    {% set seoImageAlt = imageAlt if imageAlt else site.socialImageAlt %}
+    <title>{{ seoTitle }}</title>
+    <meta name="description" content="{{ seoDescription | striptags }}">
+    <link rel="canonical" href="{{ seoCanonical }}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:type" content="{% if isArticle %}article{% else %}website{% endif %}">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="{{ seoTitle }}">
+    <meta property="og:description" content="{{ seoDescription | striptags }}">
+    <meta property="og:url" content="{{ seoCanonical }}">
+    <meta name="twitter:title" content="{{ seoTitle }}">
+    <meta name="twitter:description" content="{{ seoDescription | striptags }}">
+    {% if seoImage %}
+    <meta property="og:image" content="{{ site.url }}{{ seoImage | url }}">
+    <meta property="og:image:alt" content="{{ seoImageAlt }}">
+    <meta name="twitter:image" content="{{ site.url }}{{ seoImage | url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% else %}
+    <meta name="twitter:card" content="summary">
+    {% endif %}
+    {% if isArticle and page.date %}
+    <meta property="article:published_time" content="{{ page.date | isoDate }}">
+      {% if lastModified %}<meta property="article:modified_time" content="{{ lastModified | isoDate }}">{% endif %}
+    {% endif %}
+    {% if site.isPreview or noindex or page.url == "/search/" or page.url == "/success/" or page.url == "/404.html" %}
+    <meta name="robots" content="noindex, follow">
+    {% endif %}
+
+    {{ faviconMeta() }}
+
+    {% if site.analyticsId and not site.isPreview and site.url == "https://travellingtrails.in" %}
+      {{ googleAnalytics(site.analyticsId) }}
+    {% endif %}

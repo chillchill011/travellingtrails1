@@ -1,0 +1,9 @@
+---
+title: "Travel Experiences | Travelling Trails"
+description: "Browse Travelling Trails by experience, including motorcycle touring, heritage visits, photography and weekend escapes across Maharashtra."
+permalink: /categories/index.html
+section: /categories/
+---
+{% from "components/icons.njk" import icon %}{% from "partials/page-head.njk" import pageHead %}{{ pageHead([{ label: "Home", url: "/" }, { label: "Experiences" }], "Discover your kind of adventure", "Follow your curiosity.", description) }}
+{% set groups = collections.categoryList %}{% set here = "/categories/" %}{% include "partials/kinds.njk" %}
+{% from "components/graphs.njk" import barList %}<section class="wrap sec"><header class="hd"><div><p class="eye">What fills a ride</p><h2>What we stop for.</h2></div><div><p>The activities we write about most, by number of stories.</p><a class="go" href="{{ '/activities/' | url }}">All activities <i>{{ icon("arrow") }}</i></a></div></header>{{ barList(collections.activityList) }}</section>

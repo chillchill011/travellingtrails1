@@ -1,0 +1,20 @@
+/* Design tokens. The colours here are the midday set, used when JavaScript is off. With JavaScript, day.js replaces them
+   through the day: change those in the table K at the top of src/assets/js/day.js. */
+:root{
+  color-scheme:light;
+  /* colour */
+  --bg:#fff;--alt:#f1f5f2;--card:#fff;--line:#dde4e0;--ink:#17191a;--mute:#525859;--accent:#1f6287;--accent-soft:#dce8ee;--dim:1;--low:#eef9fb;
+  --solid:#17191a;--on-solid:#fff;--bar:#fffffff5;--warm:#b85f2b;
+  /* type */
+  --head:Outfit,system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --head-weight:600;--head-track:-.035em;--display-track:-.05em;--body-size:17px;--read-size:clamp(17.5px,1.3vw,19.5px);--read-line:1.75;
+  /* space */
+  --pad:clamp(20px,5vw,64px);--gap:22px;--section:clamp(68px,8.5vw,128px);--wide:1360px;--measure:720px;
+  /* shape */
+  --r-s:10px;--r:14px;--r-l:22px;--r-pill:99px;--lift:0 24px 50px -24px rgba(0,0,0,.45);
+  /* motion */
+  --ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.7,0,.2,1);--fast:.25s;--mid:.5s;--slow:1.1s;
+}
+/* Alternative typeface: <html data-type="lato">, set by "typeface" in src/_data/site.json */
+:root[data-type=lato]{--head:Lato,system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif;--head-weight:900;--head-track:-.022em;--display-track:-.032em;--read-line:1.8}
+:root[data-theme=dark]{color-scheme:dark;--warm:#f0a05f}

@@ -1,0 +1,11 @@
+---
+pagination: { data: collections.authorPages, size: 1, alias: a }
+permalink: "/authors/{{ a.slug }}/index.html"
+section: /about/
+eleventyComputed: { title: "{{ a.name }} | Travelling Trails", description: "Read firsthand travel stories by {{ a.name }} on Travelling Trails, including motorcycle journeys, photographs and travel experiences." }
+---
+{% from "components/breadcrumbs.njk" import breadcrumbs %}{% from "components/author-bio.njk" import avatar, socials %}{% from "components/story-card.njk" import storyCard %}
+{% set mine = collections.post | by(a.slug) | newest %}
+<header class="wrap top profile">{{ breadcrumbs([{ label: "Home", url: "/" }, { label: "Meet the team", url: "/team/" }, { label: a.name }]) }}<div class="profile__in">{{ avatar(a, a.slug, 148) }}<div><h1>{{ a.name }}</h1>{% if a.role %}<p class="eye">{{ a.role }}</p>{% endif %}</div></div><p class="top__text">{{ a.bio }}</p>{{ socials(a) }}</header>
+{% if mine.length %}<section class="wrap block"><h2 class="mid">{{ mine.length }} {{ "story" if mine.length == 1 else "stories" }} by {{ a.name }}</h2><div class="grid">{% for p in mine %}{{ storyCard(p) }}{% endfor %}</div></section>{% endif %}
+{% from "components/place-map.njk" import placeMap %}{% set been = collections.destinations | visitedBy(mine) %}{% if been.length > 1 %}<section class="wrap sec sec--tight"><header class="hd"><div><p class="eye">On the map</p><h2 class="mid">Where {{ a.name }} has been</h2></div><div><p>Every place in these stories. Pick a pin to see it.</p></div></header>{{ placeMap(been, site.home) }}</section>{% endif %}

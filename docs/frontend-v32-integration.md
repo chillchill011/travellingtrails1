@@ -1,0 +1,9 @@
+# V3.2 frontend integration
+
+Based on the isolated V2 branch (72dd531), which was itself based on main f107303. Uses the supplied V3.2 time-aware CSS and JavaScript, including scenery, sky, stars, seasons, sound, footer meadow, illustrated ride and Leaflet map. No V2 WebGL or second map is loaded. Original Markdown, authors, gear, photos and CMS settings are unchanged; two new supplied sharing JPEGs are added. Existing about and privacy text retained, with documented local time/location and map privacy paragraphs added. Existing public listing paths /explore/ and /team/ are retained. /the-idea/ is linked and in the XML sitemap. Eleventy 2 and the existing Netlify configuration remain; the portable V3 helpers are adapted to CommonJS. Existing SEO, JSON-LD and GA consent integration retained. GA4 history-based page views remain owned by GA4; preview does not send analytics. Existing form names and fields restored with Netlify POST and honeypots; no actual submission was made. The supplied design's logo and archive layout are kept, with no pagination as documented by the designer.
+
+Local build: CONTEXT=deploy-preview BRANCH=frontend-v32-integration ELEVENTY_ENV=production NODE_ENV=production npm run build
+
+Static verification: 101 HTML files including admin; all 45 original URLs present; no missing local resource links, no invalid article JSON-LD, 12 searchable posts; feed and sitemap XML parse; noindex on all public preview pages. Chromium checks covered day dial, midday/night, monsoon, opt-in location and forget, carousel, search, route metadata, trip sections, gallery, idea controls, 11 map pins and filter updates, author map, form markup, six widths, ride page and no-JS article. Real browser/physical phone, tile network, form receipt and live analytics still require QA.
+
+Do not merge or deploy to production without owner approval. CMS still points to main by design: do not publish through /admin/ during frontend QA.

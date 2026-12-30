@@ -1,0 +1,27 @@
+---
+title: The idea behind this site
+description: Why Travelling Trails changes with the hour, the season and the night sky.
+permalink: /the-idea/index.html
+pageClass: scene
+section: /about/
+---
+{% from "components/icons.njk" import icon %}
+<section class="hero"><div class="wrap"><p class="eye">The idea behind this site</p><h1>It keeps the same hours as you.</h1><p class="hero__text">Morning on the road looks nothing like evening. So this site has a sunrise, a golden hour and a night of its own, and they happen when yours do.</p>
+<p class="hero__time needs-js"><button type="button" data-dial-open>It’s <b data-now></b> here, <span data-now-phase></span>. See the whole day.</button></p></div></section>
+<section class="wrap sec needs-js"><header class="hd"><div><p class="eye">One day, start to finish</p><h2>Ride through a day.</h2></div><div><p>The motorcycle sets out at sunrise and reaches camp at dusk. Pick a moment and the whole site goes there.</p></div></header>
+<div class="moments needs-js">{% for m in [["Sunrise", "Warm light and the first birds. The motorcycle sets off.", 6.9], ["Midday", "Bright sky, kites circling, bees and butterflies about.", 12.6], ["Golden hour", "Everything turns amber and a flock heads home.", 17.3], ["Dusk", "The page turns dark and the tent lights up.", 18.7], ["Night", "Stars, fireflies, and an owl in the tree.", 22], ["Before dawn", "The quietest hours, and often the best for stars.", 4]] %}<button type="button" data-see='{"t":{{ m[2] }}}'><b>{{ m[0] }}</b><span>{{ m[1] }}</span></button>{% endfor %}</div></section>
+<section class="wrap sec sec--tight needs-js"><header class="hd"><div><p class="eye">Around the year</p><h2>Your place, your season.</h2></div><div><p>The weather is what is usual for the month where you are. It is not a forecast.</p></div></header>
+<div class="moments needs-js">{% for m in [["Monsoon in the Sahyadri", "Rain in spells, green hills and a full waterfall.", 14, 6, "Asia/Kolkata"], ["Winter morning near Pune", "Fog in the valleys until the sun gets through.", 7.6, 0, "Asia/Kolkata"], ["Summer in Maharashtra", "Gold grass, gulmohar in flower and a thin waterfall.", 9.5, 4, "Asia/Kolkata"], ["Iceland in January", "Snow, bare trees and only a few hours of daylight.", 13, 0, "Atlantic/Reykjavik"], ["Autumn in New York", "Orange trees and misty mornings.", 9, 9, "America/New_York"], ["Back to your own time", "Here and now, wherever you are.", "null"]] %}<button type="button" data-see='{"t":{{ m[2] }}{% if m[4] %},"month":{{ m[3] }},"zone":"{{ m[4] }}"{% endif %}}'><b>{{ m[0] }}</b><span>{{ m[1] }}</span></button>{% endfor %}</div></section>
+<div class="prose">
+<h2>The night sky is the real one</h2>
+<p>After dark, the stars are placed for your part of the world, on this date, at this hour. The view follows the zodiac, so you can look for Taurus, Leo or Scorpius, drawn with thin lines. The moon has tonight’s true phase, and on some nights it isn’t up at all. Its path is a simple arc, like the sun’s, so it never covers the words.</p>
+<p>The Milky Way and the Andromeda galaxy appear only when they are above your horizon. A bright moon hides them, just as it does outside.</p>
+<h2>A little sound, if you want it</h2>
+<p>Press the speaker button for birds, bees and wind by day, and crickets and an owl after dark. Rain brings its own sound. It is always off until you turn it on. No recordings are used: your browser makes every sound as you listen.</p>
+<h2>What the sky knows about you</h2>
+<p>Only your device’s clock and time zone, read inside your browser. A time zone covers a large area, so the sky can be a little off. If you want a closer match, open the sun or moon button at the top and choose “Use my exact location”. It is rounded to about 10 kilometres, stays in your browser, and you can remove it there too. The <a href="{{ '/privacy-policy/' | url }}">privacy policy</a> has the details.</p>
+<h2>If you prefer it still</h2>
+<p>When your device is set to reduce motion, the scenery becomes a still picture that follows the hour.</p>
+<p class="acts"><a class="btn" href="{{ '/blog/' | url }}">Read the stories {{ icon("arrow") }}</a><a class="btn btn--line" href="{{ '/ride/' | url }}">Ride the road {{ icon("arrow") }}</a></p>
+<p class="small">Star positions: d3-celestial by Olaf Frohn. City positions: the IANA time zone database.</p>
+</div>

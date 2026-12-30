@@ -1,0 +1,10 @@
+{# Small charts drawn at build time from the posts. Every mark is a link, and nothing needs updating by hand. #}
+{# yearChart(posts): one dot per story, over the month it was published #}
+{% macro yearChart(posts) %}{% set months = posts | byMonth %}{% if posts.length > 3 %}
+<figure class="months" data-year><div class="months__plot">{% for m in months %}<div class="months__month"><div class="months__dots">{% for p in m.posts %}<a href="{{ p.url | url }}" data-title="{{ p.data.title }}" data-when="{{ m.name }} {{ p.date.getUTCFullYear() }}" aria-label="{{ p.data.title }}, {{ m.name }} {{ p.date.getUTCFullYear() }}"></a>{% endfor %}</div><b><abbr title="{{ m.name }}">{{ m.name | cut(3) }}</abbr></b></div>{% endfor %}</div>
+<figcaption class="months__say" data-say data-rest="Each dot is a story. Choose one to read it.">Each dot is a story.</figcaption></figure>
+{% endif %}{% endmacro %}
+{# barList(groups, max): how many stories each group has, longest first #}
+{% macro barList(groups, max = 10) %}{% if groups.length > 2 %}
+<ol class="bars" style="--most:{{ groups[0].posts | length }}">{% for g in groups | take(max) %}<li style="--n:{{ g.posts | length }}"><a href="{{ g.url | url }}"><span>{{ g.name }}</span><i></i><b>{{ g.posts | length }}<span class="sr"> {{ "story" if (g.posts | length) == 1 else "stories" }}</span></b></a></li>{% endfor %}</ol>
+{% endif %}{% endmacro %}
