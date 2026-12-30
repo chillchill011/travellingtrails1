@@ -1,1 +1,10 @@
 .cookie-panel{position:fixed;bottom:16px;left:16px;right:16px;z-index:1000;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 8px 40px #0004}.cookie-panel[hidden]{display:none}.cookie-panel button{margin:8px 8px 0 0}
+
+/* Existing Markdown galleries carry inline margins; keep them in the reading column. */
+.story .prose > :is(.vertical-gallery,.horizontal-gallery,.gallery-container,.single-image){margin-inline:auto!important;min-width:0;max-width:min(var(--measure),calc(100% - 2*var(--pad)));box-sizing:border-box}
+.story .prose > .vertical-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important}
+.story .prose > :is(.vertical-gallery,.horizontal-gallery,.gallery-container) figure{min-width:0}
+/* The desktop TOC shares the story grid area. Wide media must not enter its lane. */
+@media(min-width:1180px){
+  .story--toc .prose > *{max-width:min(var(--measure),calc(100% - 2*var(--pad)))!important;margin-inline:auto!important;box-sizing:border-box}
+}
