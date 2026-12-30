@@ -1,0 +1,1 @@
+.cookie-panel{position:fixed;bottom:16px;left:16px;right:16px;z-index:1000;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 8px 40px #0004}.cookie-panel[hidden]{display:none}.cookie-panel button{margin:8px 8px 0 0}

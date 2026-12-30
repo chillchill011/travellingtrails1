@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 
-{% if preview %}<meta name="claude:search" content="Working preview of the Travelling Trails travel blog: cinematic home page, article page with trip details, routes, galleries and gear, destinations with a distance chart and filters, activities, travel types, tags, authors, search and a 3D ride.">
+{% if preview %}<meta name="claude:search" content="Working preview of the Travelling Trails travel blog: the whole site follows the time of day, the season and the real night sky, with quiet nature sounds and a living meadow in the footer. Article pages with trip details, routes, galleries and gear, destinations, activities, tags, search and an illustrated ride.">
 {% endif %}<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.remove("still");try{var t=localStorage.getItem("theme")||localStorage.getItem("color-theme");if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.remove("still");})(document.documentElement)</script>
+<script src="{{ '/assets/js/day.js' | url }}" data-home="{{ site.home.name }}" data-zone="{{ site.home.zone }}" data-latitude="{{ site.home.latitude }}" data-longitude="{{ site.home.longitude }}"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{% if preview or site.isPreview or site.typeface != "lato" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&display=swap">{% endif %}
-{% if preview or site.isPreview or site.typeface == "lato" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap">{% endif %}
-{% for f in ["tokens", "base", "components", "article", "pages"] %}<link rel="stylesheet" href="{{ ('/assets/css/' + f + '.css') | url }}">
-{% endfor %}{% include "slots/head.njk" %}
+{% if preview or site.typeface != "lato" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&display=swap">{% endif %}
+{% if preview or site.typeface == "lato" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap">{% endif %}
+{% for f in ["tokens", "base", "components", "article", "pages", "logo", "meadow"] %}<link rel="stylesheet" href="{{ ('/assets/css/' + f + '.css') | url }}">
+{% endfor %}<link rel="stylesheet" href="{{ '/assets/css/integration.css' | url }}">{% include "slots/head.njk" %}
 </head>
 <body data-root="/"{% if preview %} data-preview{% endif %}>
 <a class="skip" href="#page">Skip to the content</a>
+<div class="sky" data-sky aria-hidden="true"></div>
 {% include "partials/header.njk" %}
 <main id="page" class="page page--{{ pageClass or 'inner' }}" data-section="{{ section }}" tabindex="-1">
 {{ content | safe }}
-{% if page.url == "/" or page.url == "/blog/" or page.url == "/gear-guide/" %}{% set newsletterName = "gear-newsletter" if page.url == "/gear-guide/" else "newsletter" %}{% include "partials/newsletter.njk" %}{% endif %}
+{% if pageClass != "ride" and not hideNewsletter %}{% include "partials/newsletter.njk" %}{% endif %}
 </main>
 {% include "partials/footer.njk" %}
 {% include "partials/dialogs.njk" %}

@@ -1,0 +1,10 @@
+/* The end of the road: scenery drawn by meadow.js above the footer. Its ground colour is the footer's colour. Hidden without JavaScript. */
+.foot{position:relative}.js .foot{background:var(--ground,var(--alt));transition:background-color .2s}
+.js .foot div>p,.js .foot nav a,.js .foot .foot__end{color:var(--ink)}.js .foot .foot__end{border-top-color:color-mix(in srgb,var(--ink) 26%,transparent)}.js .foot nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.js .foot a:focus-visible{outline-color:var(--ink)}.js .foot__grid{padding-top:clamp(26px,3vw,44px)}
+.meadow{--grass:54px;height:clamp(240px,22vw,320px);background:var(--bg);margin-bottom:-1px;pointer-events:none}.meadow canvas{width:100%;height:100%;display:block}
+@media(max-width:640px){.meadow{--grass:40px;height:215px}}
+html:not(.js) .meadow,body:has(.page--ride) .meadow{display:none}
+/* the back-to-top button keeps clear of the last row of links */
+@media(max-width:1520px){.foot__end{padding-right:72px}}
+@media print{.meadow{display:none}}

@@ -1,3 +1,3 @@
-{# Expects: groups, here. Big names; the photo follows the pointer, and sits beside the name on touch screens. #}
+{# Expects: groups, here. #}
 <nav class="chips chips--sub wrap" aria-label="Ways to browse">{% for l in [["/categories/", "Experiences"], ["/activities/", "Activities"], ["/travel-types/", "Travel types"], ["/tags/", "Tags"]] %}<a href="{{ l[0] | url }}"{% if l[0] == here %} aria-current="page"{% endif %}>{{ l[1] }}</a>{% endfor %}</nav>
-<ul class="kinds wrap" data-kinds>{% for g in groups %}<li><a href="{{ g.url | url }}"{% if g.image %} data-img="{{ g.image }}"{% endif %}>{% if g.image %}<img src="{{ g.image | url }}" alt="" loading="lazy">{% endif %}<b>{{ g.name }}</b><span>{{ g.posts | length }} {{ "story" if (g.posts | length) == 1 else "stories" }}</span></a></li>{% endfor %}</ul><div class="peek" aria-hidden="true"><img alt=""></div>
+<ul class="kinds wrap">{% for g in groups %}<li><a href="{{ g.url | url }}">{% if g.image %}<img src="{{ g.image | url }}" alt="" loading="lazy">{% endif %}<b>{{ g.name }}</b><span>{{ g.posts | length }} {{ "story" if (g.posts | length) == 1 else "stories" }}</span></a></li>{% endfor %}</ul>

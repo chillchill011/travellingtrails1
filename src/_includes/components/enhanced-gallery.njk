@@ -4,7 +4,7 @@
 {% macro enhancedGallery(items, title, type="photo") %}{% if items and items.length %}
 {% if type == "route" %}
 <section class="wrap sec routes" id="routes"><h2>{{ title }}</h2>
-{% for r in items %}<article class="route{% if not (r.src | exists) %} route--text{% endif %}" data-rise>
+{% for r in items %}<article class="route{% if not (r.src | exists) %} route--text{% endif %}">
 {% if r.src | exists %}<a class="route__map" href="{{ r.src | url }}" data-lightbox="routes" data-caption="{{ r.title or r.alt }}"><img src="{{ r.src | url }}" alt="{{ r.alt }}" loading="lazy" {{ r.src | wh | safe }}></a>{% endif %}
 <div class="route__text"><h3>{{ r.title or r.alt }}</h3>
 {% if r.distance or r.duration %}<dl class="route__numbers">{% if r.distance %}<div><dt>Distance</dt><dd>{{ r.distance }}</dd></div>{% endif %}{% if r.duration %}<div><dt>Riding time</dt><dd>{{ r.duration }}</dd></div>{% endif %}</dl>{% endif %}
@@ -13,6 +13,6 @@
 </div></article>{% endfor %}</section>
 {% else %}
 <section class="sec wrap gallery" id="photo-gallery"><h2>{{ title }}</h2>
-<div class="gallery__rows{% if items.length == 1 %} gallery__rows--one{% endif %}">{% for i in items %}<figure style="--r:{{ i.src | ratio }}" data-rise><a href="{{ i.src | url }}" data-lightbox="gallery" data-caption="{{ i.caption or i.alt }}" data-credit="{{ i.credit }}" data-location="{{ i.location }}"><img src="{{ i.src | url }}" alt="{{ i.alt }}" loading="lazy" {{ i.src | wh | safe }}></a>
+<div class="gallery__rows{% if items.length == 1 %} gallery__rows--one{% endif %}">{% for i in items %}<figure style="--r:{{ i.src | ratio }}"><a href="{{ i.src | url }}" data-lightbox="gallery" data-caption="{{ i.caption or i.alt }}" data-credit="{{ i.credit }}" data-location="{{ i.location }}"><img src="{{ i.src | url }}" alt="{{ i.alt }}" loading="lazy" {{ i.src | wh | safe }}></a>
 <figcaption>{{ i.caption or i.alt }}{% if i.location %} <span class="credit">{{ i.location }}</span>{% endif %} {{ credit(i) }}</figcaption></figure>{% endfor %}</div></section>
 {% endif %}{% endif %}{% endmacro %}

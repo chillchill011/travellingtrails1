@@ -1,9 +1,10 @@
-/* Design tokens. Change the look here; nothing below this file holds a raw brand value. */
+/* Design tokens. The colours here are the midday set, used when JavaScript is off. With JavaScript, day.js replaces them
+   through the day: change those in the table K at the top of src/assets/js/day.js. */
 :root{
   color-scheme:light;
   /* colour */
-  --bg:#fff;--alt:#f3f2ef;--card:#fff;--line:#e3e1db;--ink:#19191b;--mute:#55565a;--accent:#2c6486;--accent-soft:#dfeaf0;
-  --solid:#19191b;--on-solid:#fff;--bar:rgba(255,255,255,.94);--night:#141416;--sand:#d9a27e;--warm:#b85f2b;
+  --bg:#fff;--alt:#f1f5f2;--card:#fff;--line:#dde4e0;--ink:#17191a;--mute:#525859;--accent:#1f6287;--accent-soft:#dce8ee;--dim:1;--low:#eef9fb;
+  --solid:#17191a;--on-solid:#fff;--bar:#fffffff5;--warm:#b85f2b;
   /* type */
   --head:Outfit,system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif;
   --head-weight:600;--head-track:-.035em;--display-track:-.05em;--body-size:17px;--read-size:clamp(17.5px,1.3vw,19.5px);--read-line:1.75;
@@ -16,5 +17,4 @@
 }
 /* Alternative typeface: <html data-type="lato">, set by "typeface" in src/_data/site.json */
 :root[data-type=lato]{--head:Lato,system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif;--head-weight:900;--head-track:-.022em;--display-track:-.032em;--read-line:1.8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161617;--alt:#1d1d1f;--card:#1f2022;--line:#313236;--ink:#f4f2ed;--mute:#b0afab;--accent:#d9a27e;--accent-soft:#3a2f28;--solid:#e9e4db;--on-solid:#19191b;--bar:rgba(30,30,32,.94);--warm:#e58a55}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#161617;--alt:#1d1d1f;--card:#1f2022;--line:#313236;--ink:#f4f2ed;--mute:#b0afab;--accent:#d9a27e;--accent-soft:#3a2f28;--solid:#e9e4db;--on-solid:#19191b;--bar:rgba(30,30,32,.94);--warm:#e58a55}
+:root[data-theme=dark]{color-scheme:dark;--warm:#f0a05f}

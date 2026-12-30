@@ -4,7 +4,7 @@ permalink: "/travel-types/{{ group.slug }}/index.html"
 pageClass: group
 section: /categories/
 kind: { label: "Travel type", plural: "Travel types", url: "/travel-types/", facts: false }
-eleventyComputed: { title: "{{ group.name }}" }
+eleventyComputed: { title: "{{ group.name | safe }}" }
 ---
 {% include "partials/group.njk" %}
 <section class="wrap sec sec--tight"><h2 class="mid">More travel types</h2><p class="tags">{% for g in collections.travelTypeList %}{% if g.slug != group.slug %}<a class="pill" href="{{ g.url | url }}">{{ g.name }}</a>{% endif %}{% endfor %}</p></section>

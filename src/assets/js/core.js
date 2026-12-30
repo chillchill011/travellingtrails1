@@ -5,15 +5,13 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const soft = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 export const root = document.documentElement;
-export const pointer = { x: 0, y: 0, nx: 0, ny: 0 };
-addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.nx = e.clientX / innerWidth - 0.5; pointer.ny = e.clientY / innerHeight - 0.5; }, { passive: true });
 /** How far a tall section has been scrolled through, 0 to 1. */
 export const through = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 /** The address of the page being shown. In the preview build the browser's address bar does not change, so features read this. */
 export const here = { url: new URL(location.href) };
 
 const jobs = new Map(); let raf = 0;
-function tick(now) { raf = 0; if(document.hidden) return; for (const [, j] of jobs) if (j.on) { try { j.fn(now); } catch(e) { j.on=false; console.error(e); } } wake(); }
+function tick(now) { raf = 0; for (const [, j] of jobs) if (j.on) j.fn(now); wake(); }
 function wake() { if (!raf && !document.hidden && [...jobs.values()].some((j) => j.on)) raf = requestAnimationFrame(tick); }
 document.addEventListener("visibilitychange", wake);
 const watcher = new IntersectionObserver((es) => { es.forEach((e) => jobs.forEach((j) => { if (j.el === e.target) j.on = e.isIntersecting; })); wake(); }, { rootMargin: "80px" });
@@ -34,6 +32,5 @@ export function context() {
 const run = (f, el) => { try { f.mount(el, page); } catch (e) { console.error(e); } };
 /** Start every feature on the current page. */
 export function mount() { page = context(); features.forEach((f) => $$(f.select).forEach((el) => run(f, el))); }
-/** Add features after the page has started (motion.js arrives late). */
-export function late(...f) { add(...f); if (page) f.forEach((x) => $$(x.select).forEach((el) => run(x, el))); }
+/** Stop them all before the page is replaced. */
 export function unmount() { if (page) page.dispose(); page = null; }

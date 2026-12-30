@@ -2,7 +2,7 @@
 {% macro stars(n) %}<span class="stars" role="img" aria-label="Rated {{ n }} out of 5">{% for i in range(1, 6) %}<span{% if i <= n %} class="on"{% endif %}>{{ icon("star") }}</span>{% endfor %}</span>{% endmacro %}
 {# productCard({src, alt, title, description, ownershipStatus, price, rating, buyUrl, experience, pros, cons}) #}
 {% macro productCard(p) %}
-<article class="product" data-rise>{% if p.src | exists %}<img src="{{ p.src | url }}" alt="{{ p.alt or p.title }}" loading="lazy" {{ p.src | wh | safe }}>{% endif %}
+<article class="product">{% if p.src | exists %}<img src="{{ p.src | url }}" alt="{{ p.alt or p.title }}" loading="lazy" {{ p.src | wh | safe }}>{% endif %}
 <div class="product__text">{% if p.ownershipStatus %}<p class="product__status{% if 'own' in (p.ownershipStatus | lower) %} is-owned{% endif %}">{{ p.ownershipStatus }}</p>{% endif %}
 <h3>{{ p.title or p.alt }}</h3>{% if p.rating %}{{ stars(p.rating) }}{% endif %}{% if p.description %}<p>{{ p.description }}</p>{% endif %}{% if p.experience %}<p class="note">{{ p.experience }}</p>{% endif %}
 {% if (p.pros and p.pros.length) or (p.cons and p.cons.length) %}<div class="product__lists">{% if p.pros and p.pros.length %}<div><b>Good</b><ul>{% for x in p.pros %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}{% if p.cons and p.cons.length %}<div><b>Not so good</b><ul>{% for x in p.cons %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}</div>{% endif %}

@@ -4,8 +4,8 @@ module.exports = {
   title: "Travelling Trails",
   contactEmail: "hello@travellingtrails.in",
   description: "First-person motorcycle rides, weekend escapes and honest travel stories from Maharashtra, with photographs, route notes and moments worth remembering.",
-  socialImage: "/assets/images/logo.png",
-  socialImageAlt: "Travelling Trails logo",
+  socialImage: "/assets/images/share-wide.jpg",
+  socialImageAlt: "Travelling Trails — Take the scenic route",
   isPreview: require("../../lib/frontend/environment").isPreview,
   url: process.env.ELEVENTY_ENV === "production" 
     ? "https://travellingtrails.in"

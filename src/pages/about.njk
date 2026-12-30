@@ -7,7 +7,7 @@ section: /about/
 ---
 {% from "partials/page-head.njk" import pageHead %}{% from "components/icons.njk" import icon %}
 {{ pageHead(null, "The people behind the trails", "Every trail tells a story.", description) }}
-<figure class="about-photo"><div class="ph" data-alive{% if site.aboutImage | depth %} data-depth="{{ site.aboutImage | depth }}"{% endif %}><img src="{{ site.aboutImage | url }}" alt="A small boat on still backwater in the early morning" {{ site.aboutImage | wh | safe }}></div><figcaption>Jalbaug Villa Backwater photo taken in the morning <span class="credit">Photo: Aniket</span></figcaption></figure>
+<figure class="about-photo"><div class="ph"><img src="{{ site.aboutImage | url }}" alt="A small boat on still backwater in the early morning" {{ site.aboutImage | wh | safe }}></div><figcaption>Jalbaug Villa Backwater photo taken in the morning <span class="credit">Photo: Aniket</span></figcaption></figure>
 <div class="prose">
     <h2 class="text-2xl font-bold text-gray-900 dark:text-white">The Journey Behind the Stories</h2>
     

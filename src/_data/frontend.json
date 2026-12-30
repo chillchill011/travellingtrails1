@@ -5,25 +5,8 @@
   "home": {
     "name": "Pune",
     "latitude": 18.5204,
-    "longitude": 73.8567
+    "longitude": 73.8567,
+    "zone": "Asia/Kolkata"
   },
-  "aboutImage": "/assets/images/travelling-trails-about-us.jpeg",
-  "film": [
-    {
-      "image": "/assets/images/khidrapur-kopeshwar-temple-swargamandapa.jpg",
-      "line": "The journey is the best part."
-    },
-    {
-      "image": "/assets/images/diveagar-beach-and-rides.jpg",
-      "line": "Roads that run out at the sea."
-    },
-    {
-      "image": "/assets/images/our-home-for-the-night-tent-with-a-view-.jpg",
-      "line": "A tent with a view."
-    },
-    {
-      "image": "/assets/images/milky-way-glimpse-captured-from-savlya-ghat.jpg",
-      "line": "And stars, if the clouds allow."
-    }
-  ]
+  "aboutImage": "/assets/images/travelling-trails-about-us.jpeg"
 }

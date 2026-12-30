@@ -10,4 +10,5 @@ section: /blog/
 {% if picks.length %}<section class="wrap block"><h2 class="mid">Editor’s picks</h2><div class="picks">{% for p in picks %}{{ storyCard(p, "lead" if loop.first else "side") }}{% endfor %}</div></section>{% endif %}
 <section class="wrap block"><h2 class="mid">All journeys</h2>
 <nav class="chips" aria-label="Filter by category" data-chips><a href="{{ '/blog/' | url }}" data-value="" aria-current="true">All</a>{% for c in collections.categoryList %}<a href="{{ c.url | url }}" data-value="{{ c.name }}">{{ c.name }} <small>{{ c.posts | length }}</small></a>{% endfor %}</nav>
-<div class="grid" data-results data-archive>{% for p in all %}{{ storyCard(p) }}{% endfor %}</div>{% if all.length > 9 %}<p class="archive-more"><button type="button" class="btn btn--line needs-js" data-load-more hidden>Load more stories</button></p>{% endif %}</section>
+<div class="grid" data-results>{% for p in all %}{{ storyCard(p) }}{% endfor %}</div></section>
+{% from "components/graphs.njk" import yearChart %}<section class="wrap sec"><header class="hd"><div><p class="eye">Around the calendar</p><h2>A year of stories.</h2></div><div><p>When our stories were published, month by month, across all years.</p></div></header>{{ yearChart(all) }}</section>
