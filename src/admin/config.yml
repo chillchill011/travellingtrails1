@@ -27,12 +27,22 @@ collections:
       
       - label: "Author"
         name: "author"
-        widget: "select"
-        options:
-          - { label: "Aniket", value: "aniket" }
-          - { label: "Gauri", value: "gauri" }
-          - { label: "Yogesh", value: "yogesh" }
-        hint: "Select the author of this post"
+        widget: "relation"
+        collection: "authors"
+        search_fields: ["name", "slug"]
+        value_field: "slug"
+        display_fields: ["name"]
+        hint: "Select the primary author of this post."
+      - label: "Co-authors"
+        name: "coAuthors"
+        widget: "relation"
+        collection: "authors"
+        search_fields: ["name", "slug"]
+        value_field: "slug"
+        display_fields: ["name"]
+        multiple: true
+        required: false
+        hint: "Optional additional authors; do not select the primary author again."
       
       # Basic travel info fields (keep these at the top level for overview)
       - label: "Destination"
@@ -488,6 +498,10 @@ collections:
       - { label: "Short Bio", name: "shortBio", widget: "string", hint: "A brief one-line description (max 160 chars)", required: false }
       - { label: "Avatar", name: "avatar", widget: "image", required: false }
       - { label: "Role", name: "role", widget: "string", required: false, hint: "E.g., Founder, Travel Writer, Photographer" }
+      - { label: "Home", name: "home", widget: "string", required: false }
+      - { label: "Motorcycle", name: "motorcycle", widget: "string", required: false }
+      - { label: "Riding since", name: "ridingSince", widget: "string", required: false }
+      - { label: "Favourite road", name: "favouriteRoad", widget: "string", required: false }
       - label: "Social Links"
         name: "social"
         widget: "object"

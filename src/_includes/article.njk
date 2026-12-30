@@ -13,12 +13,12 @@ isArticle: true
 {% from "components/affiliate-gallery.njk" import affiliateGallery as affiliateGalleryComponent %}
 {% from "components/share-buttons.njk" import shareButtons %}
 {% from "components/author-bio.njk" import authorBio, avatar %}
-{% from "components/story-card.njk" import storyCard %}
-{% set photo = featuredImage | exists %}{% set writer = author | findAuthor(authors) %}
+{% from "components/story-card.njk" import storyCard with context %}
+{% set photo = featuredImage | exists %}{% set writer = author | findAuthor(authors) %}{% set writers = {author: author, coAuthors: coAuthors} | postWriters(authors) %}{% set activeWriters = collections.post | publishedWriters(authors) %}
 <article>
 <header class="head wrap">{{ breadcrumbs([{ label: "Home", url: "/" }, { label: "Journal", url: "/blog/" }, { label: categories or "Story", url: "" }]) }}
 <h1>{{ title }}</h1>{% if description %}<p class="head__lead">{{ description }}</p>{% endif %}
-<div class="byline">{% if author %}{{ avatar(writer, author, 44) }}<span>By <a href="{{ ('/authors/' + author + '/') | url }}" rel="author">{{ (writer.name if writer else "") or author }}</a></span>{% endif %}<time datetime="{{ page.date | isoDate }}">{{ page.date | postDate }}</time>{% if lastModified %}<span>Updated <time datetime="{{ lastModified | isoDate }}">{{ lastModified | postDate }}</time></span>{% endif %}<span>{{ content | readingTime }}</span></div></header>
+<div class="byline">{% if writers.length > 1 %}<span class="article-writers">By {% for w in writers %}<span class="by-writer">{{ avatar(w, w.slug, 44) }}{% if w.registered %}<a href="{{ ('/authors/' + w.slug + '/') | url }}" rel="author">{{ w.name }}</a>{% else %}{{ w.name }}{% endif %}</span>{% if not loop.last %}<span aria-hidden="true">&amp;</span>{% endif %}{% endfor %}</span>{% elif author %}{{ avatar(writer, author, 44) }}<span>By {% if writer %}<a href="{{ ('/authors/' + author + '/') | url }}" rel="author">{{ writer.name }}</a>{% else %}{{ author }}{% endif %}</span>{% endif %}<time datetime="{{ page.date | isoDate }}">{{ page.date | postDate }}</time>{% if lastModified %}<span>Updated <time datetime="{{ lastModified | isoDate }}">{{ lastModified | postDate }}</time></span>{% endif %}<span>{{ content | readingTime }}</span></div></header>
 {% if photo %}<figure class="lead-photo wrap"><img src="{{ featuredImage | url }}" alt="{{ imageAlt or '' }}" fetchpriority="high" {{ featuredImage | wh | safe }}>{% if imageAlt or imageCredit %}<figcaption>{{ imageAlt }}{% if imageCredit %} <span class="credit">Photo: {% if imageCreditLink %}<a href="{{ imageCreditLink }}" target="_blank" rel="noopener noreferrer">{{ imageCredit }}</a>{% else %}{{ imageCredit }}{% endif %}</span>{% endif %}</figcaption>{% endif %}</figure>{% endif %}
 
 {{ tripOverview({ destination: destination, duration: duration, categories: categories, travelType: travelType, rideMode: rideMode, activities: activities }) }}
@@ -37,12 +37,14 @@ isArticle: true
 <footer class="wrap end">
 {% if (tags | topics).length %}<p class="tags"><b>Tagged</b>{% for t in tags | topics %}<a class="pill" href="{{ ('/tags/' + (t | slug) + '/') | url }}">{{ t | label }}</a>{% endfor %}</p>{% endif %}
 {{ shareButtons(title, page.url, description, "travellingtrails,travel", site.url) }}
-{{ authorBio(writer, author) }}
+{% if writers.length > 1 %}<section class="bio together" aria-label="Written together"><div class="together__intro"><p class="eye">Written together</p><h2>{{ writers[0].name }}{% for w in writers %}{% if not loop.first %} &amp; {{ w.name }}{% endif %}{% endfor %}</h2></div><div class="together__people">{% for w in writers %}<div class="together__person">{{ avatar(w, w.slug, 80) }}<div><h3>{% if w.registered %}<a href="{{ ('/authors/' + w.slug + '/') | url }}">{{ w.name }}</a>{% else %}{{ w.name }}{% endif %}</h3>{% if w.shortBio or w.bio %}<p>{{ w.shortBio or w.bio }}</p>{% endif %}</div></div>{% endfor %}</div></section>{% else %}{{ authorBio(writer, author) }}{% endif %}
 <p class="end__links"><a href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer">Follow Travelling Trails on Instagram</a><a href="{{ '/gear-guide/' | url }}">See the gear guide</a></p>
 </footer>
 </article>
 
-{% set related = page | getRelatedPosts(collections.post, categories) %}
+{% set moreFrom = [] %}{% if activeWriters.length > 1 and writer %}{% set moreFrom = collections.post | moreByAuthor(page.url, author, 3) %}{% endif %}
+{% if moreFrom.length %}<section class="wrap sec related more-from"><header class="more-from__head"><div><p class="eye">More from this author</p><h2>More from {{ writer.name }}.</h2></div><a class="go" href="{{ ('/authors/' + author + '/') | url }}">All stories by {{ writer.name }} <i>{{ icon("arrow") }}</i></a></header><div class="grid">{% for p in moreFrom %}{{ storyCard(p) }}{% endfor %}</div></section>{% endif %}
+{% set related = page | getRelatedPosts(collections.post | excludeUrls(moreFrom), categories) %}
 {% if related.length %}<section class="wrap sec related"><h2>Related adventures</h2><div class="grid">{% for p in related %}{{ storyCard(p) }}{% endfor %}</div></section>{% endif %}
 {% set next = collections.post | nextPost(page.url) %}
 {% if next %}<a class="next wrap" href="{{ next.url | url }}"><img src="{{ next.data.featuredImage | url }}" alt="" loading="lazy" {{ next.data.featuredImage | wh | safe }}><span><small>Next adventure</small><b>{{ next.data.title }}</b><span class="next__go">Keep reading {{ icon("arrow") }}</span></span></a>{% endif %}
