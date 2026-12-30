@@ -3,4 +3,4 @@ permalink: /search-index.json
 layout: false
 eleventyExcludeFromCollections: true
 ---
-[{% for p in collections.post | newest %}{{ { t: p.data.title, u: p.url, c: p.data.categories, d: p.data.destination or "", i: (p.data.featuredImage if (p.data.featuredImage | exists) else ""), x: [p.data | writerNames(collections.authorPages), p.data | authorIds | join(" "), p.data.description, p.templateContent | striptags, p.data.activities | list | join(" "), p.data.tags | topics | join(" ")] | join(" ") } | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}]
+[{% for p in collections.post | newest %}{{ { t: p.data.title, u: p.url, c: p.data.categories, d: p.data.destination or "", i: (p.data.featuredImage if (p.data.featuredImage | exists) else ""), x: [p.data | writerNames(authors), p.data | authorIds | join(" "), p.data.description, p.templateContent | striptags, p.data.activities | list | join(" "), p.data.tags | topics | join(" ")] | join(" ") } | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}]

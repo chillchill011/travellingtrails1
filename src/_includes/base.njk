@@ -19,7 +19,6 @@
 <div class="sky" data-sky aria-hidden="true"></div>
 {% include "partials/header.njk" %}
 <main id="page" class="page page--{{ pageClass or 'inner' }}" data-section="{{ section }}" tabindex="-1">
-{% if authorDemoActive %}<aside class="wrap author-demo-notice" role="note"><strong>Multi-author demonstration</strong> — fictional writers and sample stories are shown only on this preview. Original articles and authors are unchanged. <a href="/blog/">Explore writers</a> · <a href="/demo-shared-journey/">See a co-authored story</a>.</aside>{% endif %}
 {{ content | safe }}
 {% if pageClass != "ride" and not hideNewsletter %}{% include "partials/newsletter.njk" %}{% endif %}
 </main>
